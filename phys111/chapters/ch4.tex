@@ -111,14 +111,14 @@ The third is the Coriolis force, and the fourth is the Euler term.
 We're now in a position to determine the equations of motion for a rotating rigid body.
 If a torque $\bm \Gamma$ acts in the inertial frame then by the rotational vector transformation we have
 \[ \dot{\mbf{L}}_\textrm{rot} + \bm \omega \times \mbf{L}_\textrm{rot} = \bm \Gamma. \]
-In the case of free rotation ($\bm \Gamma = 0$) we can expand both nonzero terms to get Euler's equations:
+We can expand this equation componentwise to get Euler's equations:
 \begin{align*}
-    \lambda_1 \dot \omega_{x'} - (\lambda_2 - \lambda_3) \omega_{y'} \omega_{z'} &= 0, \\
-    \lambda_2 \dot \omega_{y'} - (\lambda_3 - \lambda_1) \omega_{x'} \omega_{z'} &= 0, \\
-    \lambda_3 \dot \omega_{z'} - (\lambda_1 - \lambda_2) \omega_{x'} \omega_{y'} &= 0.
+    \lambda_1 \dot \omega_{x'} - (\lambda_2 - \lambda_3) \omega_{y'} \omega_{z'} &= \Gamma_{x'}, \\
+    \lambda_2 \dot \omega_{y'} - (\lambda_3 - \lambda_1) \omega_{x'} \omega_{z'} &= \Gamma_{y'}, \\
+    \lambda_3 \dot \omega_{z'} - (\lambda_1 - \lambda_2) \omega_{x'} \omega_{y'} &= \Gamma_{z'}.
 \end{align*}
 We can quickly leverage this set of equations to learn something about the stability of rotations about each principal axis.
-If we have rotation purely about $\hat z'$ and introduce a small perturbation so that $\omega_{z'} \approx 0$ is preserved, the first of Euler's equations gives
+If we have free rotation (i.e., no torque) purely about $\hat z'$ and introduce a small perturbation so that $\dot \omega_{z'} \approx 0$ is preserved, the first of Euler's equations gives
 \[ \lambda_1 \ddot \omega_{x'} = (\lambda_2 - \lambda_3) [\omega_{z'} \dot \omega_{y'} + \dot \omega_{z'} \omega_{y'}] \]
 and after taking $\dot \omega_{z'} = 0$ and substituting for $\dot \omega_{y'}$ we get
 \[ \ddot \omega_{x'} = \frac{(\lambda_2 - \lambda_3) (\lambda_3 - \lambda_1) \omega_{z'}^2}{\lambda_1 \lambda_2} \omega_{x'}. \]
