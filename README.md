@@ -60,29 +60,29 @@ Contents are below, excluding the intentionally incomplete notes.
     <td>MATH180</td>
     <td>Intro. to PDEs</td>
     <td>FA24</td>
-    <th colspan = "3"><b style="font-size:30px">In Progress</b></td>
- </tr>
- <tr>
-    <td>MATH136</td>
-    <td>Complex Vars. & Int. Transforms </td>
-    <td>SP25</td>
     <td>PHYS117</td>
     <td>Statistical Mechanics</td>
     <td>FA25</td>
  </tr>
  <tr>
+    <td>MATH136</td>
+    <td>Complex Vars. & Int. Transforms </td>
+    <td>SP25</td>
     <th colspan = "3"><b style="font-size:30px">In Progress</b></td>
-    <td></td>
-    <td></td>
-    <td></td>
  </tr>
  <tr>
-    <td>MATH165</td>
-    <td>Numerical Analysis</td>
-    <td>FA25</td>
-    <td></td>
-    <td></td>
-    <td></td>
+    <th colspan = "3"><b style="font-size:30px">In Progress</b></td>
+    <td>PHYS134</td>
+    <td>Optics Laboratory</td>
+    <td>SP26</td>
+ </tr>
+ <tr>
+    <td>MATH176</td>
+    <td>Algebraic Geometry</td>
+    <td>SP26</td>
+    <td>PHYS156</td>
+    <td>Found. of Field Theory</td>
+    <td>SP26</td>
  </tr>
 </table>
 
