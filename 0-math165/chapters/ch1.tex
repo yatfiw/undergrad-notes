@@ -1,10 +1,580 @@
 \documentclass[../m165main.tex]{subfiles}
 \graphicspath{{\subfix{../figures/}}}
 
+% \usepackage{algorithmicx}
+
+\newcommand{\fl}{\operatorname{fl}}
+
 \begin{document}
 
-\chapter{The First Chapter}
-\section{The First Section}
-The first text.
+\chapter{Unsorted Notes}
+\section{Lecture 1}     % Round-off Errors and Computer Arithmetic
+Representing decimals in base 2:
+\[ (10.101)_2 = 2 + 1 + \frac{1}{2} + \frac{0}{4} + \frac{1}{8}. \]
+
+Floating point storage allows for compact storage of (representations of) real numbers at different OOMs.
+For single/double precision:
+\begin{itemize}[topsep=0pt]
+    \item 1/1 bit for the sign ($s$).
+    \item 8/11 bits for the exponent (characteristic, $c$).
+    \item 23/52 bits for the mantissa ($f$).
+\end{itemize}
+
+Double-precision floating point numbers have
+\[ (-1)^s \cdot 2^{c - 1023} \cdot (1 + f). \]
+For example:
+\begin{itemize}[topsep=0pt]
+    \item In binary: 0 10000000001 (nine zeroes) $100 \ldots 0$ (51 zeroes).
+    \item In decimal: $s = +$, $c = 1025$, $f = 1 / 2$.
+    \item The machine number is 6.
+\end{itemize}
+Which real numbers are represented by this machine number?
+\begin{itemize}[topsep=0pt]
+    \item The next smallest representable number has $f = 1 / 2 - (1 / 2)^{52}$ in decimal, corresponding to the number $6 - (1 / 2)^{50}$.
+    \item The next largest representable number has $f = 1 / 2 + (1 / 2)^{52}$, corresponding to the number $6 + (1 / 2)^{50}$.
+    \item Thus the interval of real numbers closest to this machine number is $\big( 6 - (1 / 2)^{51}, \, 6 + (1 / 2)^{51} \big)$.
+\end{itemize}
+
+\section{Lecture 2}     % continued...
+Some special cases.
+\begin{itemize}[topsep=0pt]
+    \item In the case of zero we have $s = \pm$, $c = 0$, and $f = 0$.
+    (This choice of $s$ is made to preserve the sign of numbers whose magnitudes are too small to represent.)
+    \item For infinity we similarly have $s = \pm$, $c = 111\ldots 111$, and $f = 0$ to preserve the sign of numbers whose magnitudes are too large to represent.
+    \item QNaNs, SNaNs, and ``subnormals'' have their own conventions.
+    See slides.
+\end{itemize}
+This means underflow and overflow are things to keep an eye out for. 
+(Overflows typically halt the computation at hand.)
+
+The distance between 1 and the next-largest floating point number is called ``machine epsilon''; this is our equivalent to having zero error in numerical calculations.
+In single and double precision this is $2^{-23} \sim 10^{-7}$ and $2^{-52} \sim 10^{-16}$, respectively.
+Bear in mind that this is one of two definitions for machine epsilon.
+
+\bigskip
+\hrule % moving into decimal machine numbers!
+\bigskip
+
+Normalized decimal floating-point form:
+\[ \pm 0.d_1d_2 \ldots d_k \times 10^{n}, \qquad 1 \leq d_1 \leq 9, \quad 0 \leq d_i \leq 9 \text{ for $i = 2, ..., k$}. \]
+Numbers of this form are called $k$-digit decimal machine numbers.
+
+The floating point representation of a real number $y$, $\fl (y)$, terminates the (infinite) mantissa of $y$ at $k$ digits.
+There are two common methods for this termination: truncation or rounding.
+(In the case of rounding the exponent is allowed to change, too.)
+
+If $p^*$ is an approximation to $p$ then the actual error is $p - p^*$, the absolute error is $|p - p^*| < \varepsilon_\textrm{mach} / 2$, and the relative error is $|p - p^*| / |p|$.
+\begin{itemize}[topsep=0pt]
+    \item Note that we have a different value of $\varepsilon_\textrm{mach}$ for each value of $k$.
+    \item We can also show that the relative error is bounded by $10^{-k+1}$.
+\end{itemize}
+
+The finite digit arithmetic is given by
+\[ x \oplus y = \fl \big( \fl(x) + \fl(y) \big), \qquad x \otimes y = \fl \big( \fl(x) \times \fl(y) \big), \]
+and so on for subtraction and division.
+
+Subtracting values that are too similar to one another (i.e., nearly equal) can lead to ``catastrophic cancellation''.
+This is the most common source of error in numerical algorithms.
+
+In the quadratic formula, we can avoid catastrophic cancellation in the $b \gg ac$ case by rationalizing its numerator.
+
+\section{Lecture 3}     % Algorithms and Convergence, Bisection Method
+We define an algorithm as a procedure that unambiguously defines a finite sequence of steps to be performed in a specified order.
+
+We'd like our algorithms to be stable---that is, small changes in the initial (i.e., input) data should produce correspondingly small changes in the final results.
+Otherwise, the algorithm is called unstable, and if it is stable only for certain inputs it is called conditionally stable.
+
+\begin{definition}[]
+    Suppose $E_0 > 0$ denotes an error introduced at some step of an algorithm and let $E_n$ denote the magnitude of the error after $n$ steps.
+    I\begin{itemize}[topsep=0pt]
+        \item If $E_n \approx n C E_0$, where $C$ is a constant (independent of $n$), then the growth of error is said to be linear.
+        \item If $E_n \approx C^n E_0$ for some $C > 1$, then the growth of the error is called exponential.
+    \end{itemize}
+\end{definition}
+
+Linear growth (stable) is generally unavoidable and is usually acceptable, while exponential growth (unstable) is unacceptable.
+(When we talk about linearity we're usually referring to how it looks on a semilog plot.)
+
+It will be useful to understand the rate at which the sequence produced by an algorithm converges.
+
+\begin{definition}[]
+    Suppose $\left\{ \beta_n \right\}_{n=1}^\infty$ is a sequence known to converge to zero and $\left\{ \alpha_n \right\}_{n=1}^\infty$ converges to $\alpha$.
+    If a constant $K > 0$ exists with
+    \[ |\alpha_n - \alpha| \leq K |\beta_n| \;\text{ for large $n$}, \]
+    then we say that $\left\{ \alpha_n \right\}$ converges to $\alpha$ with rate (or order of convergence) $O(\beta_n)$.
+    
+    This is often written $\alpha_n = \alpha + O(\beta_n)$.
+\end{definition}
+
+Convergence that is worse than linear is called sublinear.
+
+\bigskip
+\hrule % moving into the bisection method!
+\bigskip
+
+The bisection method (also called the binary-search method) is based upon the intermediate value theorem to search for roots.
+
+Suppose $f$ is a continuous function defined on the interval $[a,b]$ with $f(a)$ and $f(b)$ of opposite sign.
+The IVT implies that a number $p \in (a,b)$ exists such $f(p) = 0$.
+
+Intuitively, we iteratively bisect subintervals of $[a,b]$, and at each step we locate the half guaranteed to contain some such $p$ based on the signs of the endpoints.
+
+\begin{theorem}[]
+    Suppose $f$ is continuous on $[a,b]$ and $f(a) \cdot f(b) < 0$.
+    The Bisection Method generates a sequence $\left\{ p_n \right\}_{n=1}^\infty$ approximating a root $p$ of $f(x) = 0$ with
+    \[ |p_n - p| \leq \frac{b-a}{2^{n}}\; \text{ when $n \geq 1$}. \]
+\end{theorem}
+
+\begin{proof}
+    On the slides.
+    Pretty intuitive.
+\end{proof}
+
+\begin{corollary}[]
+    Immediately after the theorem in the slides!
+\end{corollary}
+
+Note that all of this assumes infinite digit (i.e., exact) arithmetic!
+
+\section{Lecture 4}     % Fixed Points for Functions of Several Variables
+Now we'll turn our attention to fixed-point problems; methods for solving these problems are fixed-point methods.
+Here's an example!
+\begin{itemize}[topsep=0pt]
+    \item Gradient descent.
+    If the objective function $f(x)$ is convex, gradient descent can converge to the global minimum $\on{argmin}_x f(x)$ using the method
+    \[ x_{k+1} = x_k - \gamma \, \nabla f(x_k). \]
+\end{itemize}
+((example takeaways))
+
+Let's talk a bit more generally.
+A (square) system of $n$ nonlinear equations is a set of $n$ equations of the form $f_i(x_1, x_2, \ldots, x_n)$.
+Each coordinate function can be thought of as a mapping $f_i : \R^n \to \R$, and we can collect all of the $f_i$ into a function $F : \R^n \to \R^n$.
+In vector notation, then, the system becomes $F(\vec x) = \vec 0$.
+
+\begin{definition}[Fixed point]
+    A function $G$ from $D \subseteq \R^n$ into $\R^n$ has a fixed point at $\vec p \in D$ if $G(\vec p) = \vec p$.
+\end{definition}
+
+Notice how we can reformulate our system of nonlinear equations by defining $G(x) = x - F(x)$.
+A root of $F$ is therefore a fixed point of $G$.
+This motivates the fixed point iterative method:
+\begin{align*}
+    \vec x^{(k)} &= x^{(k-1)} - F(x^{(k-1)}) \\
+    &= G(\vec x^{(k-1)}).
+\end{align*}
+There's a number of ways to define such a $G$ given an $F$.
+We just need to isolate an $x$ on one side.     % penis
+
+\begin{theorem}[]
+    \begin{enumerate}[topsep=0pt]
+        \item If $g$ is continuous on $[a,b]$ and $g(x)$ is contained in $[a,b]$ for all $x \in [a,b]$, then $g$ has at least one fixed point in $[a,b]$.   % this is the one-dimensional case of brouwer's fixed point theorem
+        
+        \item If, in addition, $g'(x)$ exists on $(a,b)$ and a positive $k < 1$ exists with $|g'(x)| \leq k$ for all $x \in (a,b)$, then there is exactly one fixed point in $[a,b]$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[]
+    Let $D = \left\{ \vec x \in \R^n \mid a_i \leq x_i \leq b_i \;\forall\; i = 1,2,\ldots,n \right\}$ for some collection of constants $a_1, \ldots, a_n$ and $b_1, \ldots, b_n$ (so $D$ is a rectangular hypervolume).
+    Suppose $G$ is a continuous function from $D \subseteq \R^n$ into $\R^n$ with the property that $G(\vec x) \in D$ whenever $\vec x \in D$.
+    Then $G$ has a fixed point in $G$.
+
+    Moreover, suppose that all the component functions of $G$ have continuous partial derivatives and a constant $K < 1$ exists with
+    \[ \left| \frac{\partial g_i(\vec x)}{\partial x_j} \right| \leq \frac{K}{n}, \qquad \vec x \in D \]
+    for each $j = 1, 2, \ldots, n$ and each component function $g_i$.
+    Then the fixed-point sequence $\left\{ \vec x^{(k)} \right\}_{k=0}^\infty$ defined by an arbitrarily selected $\vec x^{(0)} \in D$ and generated by
+    \[ \vec x^{(k)} = G(\vec x^{(k-1)}) \]
+    for each $k \geq 1$ converges to the unique fixed point $\vec p \in D$ and
+    \[ \| \vec x^{(k)} - p \|_\infty \leq \frac{K^{k}}{1-K} \| \vec x^{(1)} - \vec x^{(0)} \|_\infty \]
+    where the infinity norm $\| \vec v \|_\infty = \max_{i \in \{ 1, \ldots, n \}} |v_i|$.
+\end{theorem}
+
+\section{Lecture 5}     % Newton's method
+Newton's method is one example of a very effective fixed-point method for root-finding (and other problems).
+
+Consider the Taylor polynomial for the function $f$ defining the root-finding problem, $f(p)$.
+To ensure that uch a polynomial exists, suppose that $f$ is continuous on $[a,b]$ and that its first two derivatives are continuous on $[a,b]$.
+Let $p_0 \in [a,b]$ be an approximation to $p$ with $f'(p_0) \neq 0$ and $|p - p_0|$ small.
+
+For the first Taylor polynomial about $p_0$ we have
+\[ f(p) = f(p_0) + (p - p_0) f'(p_0) + \frac{(p - p_0)^2}{2} f''(\xi(p)), \]
+with $\xi(p)$ between $p$ and $p_0$.
+If $p$ is a root then this equation becomes
+\[ 0 \approx f(p_0) + (p - p_0) f'(p_0) \;\implies\; p \approx p_0 - \frac{f(p_0)}{f'(p_0)} := p_1. \]
+This gives an approach to iteratively produce a sequence $\left\{ p_n \right\}_{n=0}^\infty$ of approximations to $p$ with
+\[ p_n = p_{n_-1} - \frac{f(p_{n-1})}{f'(p_{n-1})}. \]
+That this is a specific form of the fixed-point iteration with $g(x) = x - f(x) / f'(x)$.
+Note that the RHS of this recurrence is simply the $x$-intercept of the line tangent to $f$ at $p_{n-1}$.
+
+\begin{theorem}[Newton's method]
+    Let $f$ be continuous on $[a,b]$ and let $f'$ and $f''$ exist and be continuous on the interval $[a,b]$.
+    If $p \in (a,b)$ such that $f(p) = 0$ and $f'(p)$ is not 0, then there exists a $\delta > 0$ such that Newton's method generates a sequence $\left\{ p_n \right\}_{n=1}^\infty$ converging to $p$ for any initial approximation $p_0 \in [p - \delta, \, p + \delta]$.
+\end{theorem}
+
+\begin{proof}
+    This follows from the mean value theorem and Theorem 1.3 (which has parts 1 and 2).
+\end{proof}
+
+Newton's method, while very powerful, has a few drawbacks:
+\begin{itemize}[topsep=0pt]
+    \item We must compute the value of $f'$ at each new iterate.
+    (We could partially solve this problem by using a secant approximation to $f'$.)
+
+    \item The iterates do not bracket the root as in the bisection method.
+    (We could solve this, too, using the Method of False Position.)
+
+    \item We might not know how small the $\delta$ needs to be for this to work!
+\end{itemize}
+
+Recall, once again, that we can define $G(\vec x) := \vec x - F(\vec x)$.
+In fact, we could use any $G(\vec x) := \vec x - \phi(\vec x)F(\vec x)$ where $\phi(\vec x)F(\vec x) \in \R^n$ and $\phi(\vec x)$ hasn't introduced any extra zeros.
+In particular, $\phi$ may be matrix-valued!
+
+Let $A(\vec x)$ be a matrix-valued function with each $a_{ij} : \R^n \to \R$.
+We seen $A(\vec x)$ such that $G(\vec x) = \vec x - A(\vec x)^{-1} F(\vec x)$ fives quadratic convergence to the solution of $F(\vec x) = \vec 0$, assuming $A(\vec x)$ is non-singular at the fixed point $p$ of $G$.
+
+\begin{theorem}[]
+    Let $p$ be a solution of $G(x) = x$.
+    Suppose a number $\delta > 0$ exists with the following properties.
+    \begin{enumerate}[label=(\alph*),topsep=0pt]
+        \item All $\partial g_i / \partial x_j$ are continuous on the open ball $N_\delta$ about $\vec p$.
+        \item All of the second partial derivatives are continuous and bounded by some constant $M$ whenever $\vec x \in N_\delta$.
+        \item All $\partial g_i(\vec p) / \partial x_k = 0$ for each $k = 1, 2, \ldots, n$.
+    \end{enumerate}
+    Then a number $\hat \delta \leq \delta$ exists such that the sequence generated by $G$ converges quadratically to $p$ for any choice of $\vec x^{(0)}$ such that $\| \vec x^{(0)} - \vec p \| < \hat \delta$.
+    Moreover,        %... (infinity norm in the slides)
+    \[ \| \vec x^{(k)} - \vec p \|_\infty \leq \frac{n^2 M}{2} \| \vec x^{(k-1)} - \vec p \|_\infty^2 \;\textrm{ for each $k \geq 1$.} \]
+\end{theorem}
+
+Suppose $A(\vec x)$ is nonsingular near a solution $p$ of $F(x) = 0$ and let $b_{ij}(\vec x)$ denote the $i,j$ entry of $A(\vec x)^{-1}$.
+Then if $G(\vec x) = \vec x - A(\vec x)^{-1} F(\vec x)$ then we have $g_i(\vec x) = x_i - \sum_{j=1}^{n} b_{ij}(\vec x) f_j(\vec x)$.
+
+We can evaluate the partial derivatives in two cases: $i=k$ and $i \neq k$.
+The two differ by a constant 1.
+We evaluate at $\vec p$ and set each equal to zero to get a condition at the root.
+This puts constraints on the matrix product $A(\vec p)^{-1} J(\vec p)$.
+Namely, this product is the identity matrix.
+
+We've arrived at Newton's method for nonlinear systems:
+\[ G(\vec x^{(k-1)}) := \vec x^{(k-1)} - J(\vec x^{(k-1)})^{-1} F(\vec x^{(k-1)}). \]   % this converges quadratically!
+This iteration is \textit{expensive}, specifically the matrix inversion.
+In general, to get around computing $A^{-1} \vec b = \vec x$ we will solve the corresponding linear system $A \vec x = \vec b$.
+
+\section{Lecture 6}     % Steepest Descent (or, gradient descent)
+Consider the system $F(\vec x) = \vec 0$.
+Notice that $\vec x \in \R^n$ is a solution to this system precisely when the function
+\[ g(\vec x) := \sum_{i=1}^{n} [f_i(\vec x)]^2 = F(\vec x)^T F(\vec x) = \| F(\vec x) \|_2^2. \]
+achieves the minimal value 0.
+The method of Steepest Descent attempts to compute $\vec x \in \R^n$ achieving $\min g(x)$ for $g : \R^n \to \R$.   % often used to determine an initial iterate for newton's method
+The idea is this:
+\begin{itemize}[topsep=0pt]
+    \item Evaluate $g$ at an initial approximation $\vec x^{(0)} \in \R^n$.
+    \item Determine the direction $-\nabla g(\vec x^{(0)})$ that results in the maximum decrease in the value of $g$.
+    \item Move an appropriate amount $\alpha$ in this direction and call the new approximation $\vec x^{(1)}$
+    \item Repeat:
+    \[ \vec x^{(k+1)} = \vec x^{(k)} - \alpha \nabla g(\vec x^{(0)}). \]
+\end{itemize}
+Now let's see how to choose the step size $\alpha$.
+
+Consider the single-variable function
+\[ h(\alpha) = g(\vec x^{{0}} - \alpha \nabla g(\vec x^{(0)})). \]
+This picks out the ``slice'' of $g$ in the direction of the gradient at $\vec x^{(0)}$.
+Now, rather than solve another root-finding problem for $h'$, choose $\alpha_1 < \alpha_2 < \alpha_3$ that (we hope) are near the minimizing $\alpha$ for $h$.
+Construct the quadratic polynomial $P(\alpha)$ that interpolates $h$ at $\alpha_1, \alpha_2, \alpha_3$, and choose $\hat \alpha$ to be the minimizer of $P(\alpha)$ on $[\alpha_1, \alpha_3]$.
+
+To choose $\alpha_1, \alpha_2, \alpha_3$:
+\begin{itemize}[topsep=0pt]
+    \item Take $\alpha_1 = 0$ to recycle $g(\vec x^{(0)}) = h(0)$.
+    \item Find $\alpha_3$ with $h(\alpha_3) < h(\alpha_1)$.
+    \item Take $\alpha_2 = \alpha_3 / 2$.
+\end{itemize}
+The minimizer $\hat \alpha$ is either $\alpha_3$ or the vertex of the parabola $P(\alpha)$.
+
+((stuff on stochastic gradient descent))
+
+\section{Lecture 7}     % linear systems
+a bunch of review on linear systems
+
+\section{Lecture 8}     % pivoting and matrix inversion
+When we do Gaussian elimination, we a row interchange is necessary when one of the pivots $a_{kk} = 0$.
+We may also perform an interchange when this is not the case to reduce round-off error, for example when $a_{kk}$ is very small in magnitude.
+
+Partial pivoting: Gaussian elimination, but at each iteration bring the row with the highest-magnitude pivot to the top.
+
+Scaled partial pivoting: define the scale factor for the $i$th row,
+\[ s_i = \max_{i \leq j \leq n} |a_{ij}|. \]
+Let $p \geq i$ be the smallest integer with
+\[ \frac{|a_{pi}|}{s_p} = \max_{i \leq k \leq n} \frac{|a_{ki}|}{s_k}. \]
+Swap rows $E_i$ and $E_p$ so that the pivot is no longer $a_{ii}$ but rather $a_{pi}$.
+
+Complete pivoting: swap rows \textit{and} columns to bring entries with the largest magnitudes into the pivot position.     % row operations re-label the equations, while column operations re-label the variables
+
+\begin{theorem}[Rouche-Capeli]
+    A system of linear equations with $n$ variables has a solution if and only if the rank of its coefficient matrix $A$ is equal to the rank of its augmented matrix $[A | b]$.
+\end{theorem}
+
+Now we'll prove that $\on{rank} A^{-1} = \on{rank} A$.
+\begin{itemize}[topsep=0pt]
+    \item $A$ is invertible
+    \item iff $AX = I$ has a solution $A^{-1}$
+    \item iff $Ax_i = e_i$ has a solution for all $i = 1,\ldots,n$
+    \item iff $\on{rank} [A | e_i] = \on{rank} A$ for all $i$
+    \item iff $e_i \in \on{col} A$ for all $i$
+    \item iff $\dim(\on{col} A) = n$. 
+\end{itemize}
+
+% explanation for why computing the inverse reduces to Gaussian elimination on [A | I]
+
+\section{Lecture 9}  % matrix factorization, complete pivoting, stability
+Suppose we are solving $Ax = b$, and we know that $A = LU$ where $L$ is a lower-triangular matrix and $U$ is upper-triangular.
+We can solve for $x$ using a two-step process:
+\begin{enumerate}[topsep=0pt]
+    \item Let $y = Ux$ and solve $Ly = b$ for $y$.
+    \item Once $y$ is known, solve $Ux = y$ for $x$.
+\end{enumerate}
+This reduces our problem from $O(n^3 / 3)$ to $O(2n^2)$.
+
+Let $A^{(n)}$ be the result of doing $n-1$ iterations (one for each pivot) of Gaussian elimination on $A$, and let $b^{(n)}$ be the result of doing the same operations on $b^{(n)}$ (say, if we had the augmented matrix $[A | b]$).
+The $k$th Gaussian transformation matrix $M^{(k)}$ is the matrix that packages all of the EROs corresponding to the $k$th pivot of $A$ in Gaussian elimination, so that if $A$ is an $n \times n$ matrix then we have
+\[ A^{(n)} = M^{(n-1)} M^{(n-2)} \cdots M^{(1)} A, \]
+where $A^{(n)}$ is upper-triangular.
+
+See the slides for what $M^{(k)}$ looks like, and note that its inverse is a lower-triangular matrix $L^{(k)} = [M^{(k)}]^{-1}$.
+Solving our equation for $A$, then, gives the $LU$ factorization below.
+
+\begin{theorem}[]
+    If GE can be performed on the linear system $Ax = b$ without row interchanges, then the matrix $A$ can be factored into the product of a lower-triangular matrix $L$ and an upper-triangular matrix $U$; that is, $A = LU$, where
+    \[ U = M^{(n-1)} \cdots M^{1} A, \qquad L = [M^{(1)}]^{-1} \cdots [M^{(n-1)}]^{-1}. \]
+\end{theorem}
+
+If we need a re-ordering of the rows (and $A$ is non-singular), then we can apply GE after a re-ordering of the rows.
+So there exists a permutation matrix $P$ such that
+\[ PA = LU, \]      % P is the identity matrix with its rows shuffled, so it's orthogonal
+and then we can recover $A = P^{-1} LU = (P^T L) U$.
+
+\begin{definition}[]
+    The $n \times n$ matrix $A$ is said to be diagonally dominant when
+    \[ |a_{ii}| \geq \sum_{\substack{j = 1 \\ j \neq i}}^{n} |a_{ij}| \]
+    for each $i = 1, \ldots, n$.
+    $A$ is called strictly diagonally dominant when these inequalities hold and are strict.
+\end{definition}
+
+\begin{theorem}[]
+    If a strictly diagonally dominant matrix $A$ is non-singular then GE can be performed on $Ax = b$ without row or column interchanges, and the computation will be stable with resect to the growth of round-off errors.
+\end{theorem}
+
+\begin{definition}[]
+    A matrix $A$ is called positive definite if it is symmetric and if $x^T A x > 0$ for every nonzero $x \in \R^n$.
+\end{definition}
+
+\begin{theorem}[]
+    If a positive definite matrix $A$ is non-singular, then ((same as above)).
+\end{theorem}
+
+(( see slides for partial pivoting---row swaps only ))  % two kinds of operations: elimination L_k, row permutation P_k. applied in LP-pairs
+
+(( see slides for complete pivoting---column swaps included ))  % new operation: column permutation Q_k, applied to the right of A
+
+We've seen that Gaussian elimination is unstable (see slides for an example).
+We'll look at three kinds of error:
+\begin{itemize}[topsep=0pt]
+    \item Forward error.
+    We ask: what is the error in the solution compared with our algorithm?
+    Quantification: $\| f(x) - \tilde f(x) \|$.
+
+    \item Backward error.
+    We ask: what is the problem our algorithm actually solved?
+    Quantification: $\| x - \tilde x \|$, where $f(\tilde x) = \tilde f(x)$.
+
+    \item Sensitivity.
+    We ask: how much does $f(x)$ change when $x$ is perturbed?
+    Quantification:
+    \[ \frac{\| f(x) - f(\tilde x) \|}{\| x - \tilde x \|} = \frac{\| f(x) - \tilde f(x) \|}{\| x - \tilde x \|}. \]
+\end{itemize}
+GE with arbitrary $|\tilde L|$ and $|\tilde U|$ can be arbitrarily large, but we can also choose $|E|$ so that they're not large in comparison (see slides).
+So we say LU with PP is ``practically'' backward stable.
+
+\section{Lecture 10}
+Some stuff on norms.
+
+\begin{theorem}[]
+    For each $\mbf{x} \in \R^n$,
+    \[ \| \mbf{x} \|_\infty \leq \| \mbf{x} \|_2 \leq \sqrt{n} \| \mbf{x} \|_\infty. \]
+\end{theorem}
+
+definition of a matrix norm...
+
+\begin{theorem}[]
+    If $\| \cdot \|$ is a vector norm on $\R^n$ then
+    \[ \| A \| := \max_{\| \mbf{x} \| = 1} \| A \mbf{x} \| \]
+    is a matrix norm on $n \times n$ matrices.
+    (These matrix norms are called induced norms, or natural norms.)
+\end{theorem}
+
+\begin{corollary}[]
+    For any vector $\mbf{z} \neq 0$, matrix $A$, and natural norm $\| \cdot \|$, we have
+    \[ \| A \mbf{z} \| \leq \| A \| \| \mbf{z} \|. \]
+\end{corollary}
+
+\begin{definition}[Spectral radius]
+    The spectral radius $\rho(A)$ is a matrix $A$ is defined by
+    \[ \rho(A) = \max[\lambda], \]
+    where $\lambda$ is an eigenvalue of $A$.
+\end{definition}
+
+\begin{theorem}[]
+    If $A i$s an $n \times n$ matrix then
+    \begin{enumerate}[label=(\alph*),topsep=0pt]
+        \item $\| A \|_2 = [\rho(A^T A)]^{1 / 2}$
+        \item $\rho(A) \leq \| A \|$ for any natural norm $\| \cdot \|$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{definition}[Convergent matrix]
+    We call an $n \times n$ matrix convergent if
+    \[ \lim_{k \to \infty} (A^k)_{ij} = 0 \]
+    for each $i,j = 1, 2, \ldots, n$.
+\end{definition}
+
+\begin{theorem}[]
+    The following statements are equivalent.
+    \begin{enumerate}[label=(\alph*),topsep=0pt]
+        \item $A$ is a convergent matrix.
+        \item $\lim_{n \to \infty} \| A^n \| = 0$ for some natural norm.
+        \item $\lim_{n \to \infty} \| A^n \| = 0$ for all natural norms.
+        \item $\rho(A) < 1$.
+        \item $\lim_{n \to \infty} A^n \mbf{x} = 0$ for every $\mbf{x} \in \R^n$.
+    \end{enumerate}
+\end{theorem}
+
+\section{Lecture 11}    % jacob, gauss-seidel, and relaxation methods
+First, Jacobi's method.
+If $A\mbf{x} = \mbf{b}$ then
+\[ a_{i1} x_1 + a_{i 2} x_2 + \cdots + a_{ii} x_i + \cdots + a_{in} x_n = b_i, \qquad i = 1, 2, \ldots, n. \]
+Solving for $x_i$ gives
+\[ x_i = \frac{1}{a_{ii}} \left[ \sum_{\substack{j = 1 \\ j \neq i}}^{n} (-a_{ij} x_j) + b_i \right], \qquad i = 1, 2, \ldots, n. \]
+So we get Jacobi's method, in which we use the previous vector $\mbf{x}^{(k-1)}$ to update each component of the next vector $\mbf{x}^{(k)}$:
+\[ x_i^{(k)} = \frac{1}{a_{ii}} \left[ \sum_{\substack{j = 1 \\ j \neq i}}^{n} (-a_{ij} x_j^{(k-1)}) + b_i \right], \qquad i = 1, 2, \ldots, n. \]
+Geometrically, we're starting at $\mbf{x}^{(k-1)}$ and ``moving'' in each coordinate $x_i$ independently until we ``hit'' one of our lines, using the resulting $x_i$ as our new coordinate.
+
+We can collect all of these updates into a vector update.
+Let $D(A)$ be only the diagonal entries of $A$, and let $L(A), U(A)$ be similarly defined as the lower-triangular and upper-triangular portions of $A$, respectively.
+If $A \mbf{x} = \mbf{b}$ then
+\[ D(A) \mbf{x} + L(A) \mbf{x} + U(A) \mbf{x} = \mbf{b}. \]
+So the Jacobi iterates satisfy
+\[ D(A) \mbf{x^{(k+1)}} + (L(A) + U(A)) \mbf{x}^{(k)} = \mbf{b}. \]
+We can solve for $\mbf{x}^{(k+1)}$ by multiplying by $D(A)^{-1}$.
+
+Now for the Gauss-Seidel.
+When computing new entries, we can choose to use a mix of new entries and old entries:
+\[ x_i^{(k)} = \frac{1}{a_{ii}} \left[ - \sum_{j=1}^{i-1} (a_{ij} x_j^{(k)})- \sum_{j = i+1}^{n} (a_{ij} x_j^{(k-1)}) + b_i \right], \qquad i = 1, 2, \ldots, n. \]
+Note tht the first term here is the lower triangular portion, while the second term is the upper triangular.
+So we have
+\begin{align*}
+    (D+L) \mbf{x^{(k)}} &= -U \mbf{x}^{(k-1)} + \mbf{b}, \\
+    \mbf{x}^{(k)} &= -(D+L)^{-1} U \mbf{x}^{(k-1)} + (D+L)^{-1} \mbf{b} \\
+    &:= T_{GS} \mbf{x}^{(k-1)} + \mbf{c}_{GS}.
+\end{align*}
+
+These are both fixed-point methods of the form $\mbf{x} = T \mbf{x} + \mbf{c}$, so let's look at this in more generality.
+
+\begin{lemma}[]
+    If the spectral radius satisfies $\rho(T) < 1$ then $(I-T)^{-1}$ exists and
+    \[ (I-T)^{-1} = I + T + T^2 + \cdots = \sum_{j=0}^{\infty} T^j. \]
+\end{lemma}
+
+\begin{proof}
+    $\lambda$ is an eigenvalue of $T$ if and only if $1-\lambda$ is an eigenvalue of $I-T$.
+    We can see that 1 is not an eigenvalue of $T$, so 0 is not an eigenvalue of $I-T$, and so it is invertible.
+
+    If $S_m = I + T + T^2 + \cdots + T^{m}$ then
+    \[ (I-T) S_m = I - T^{m+1}, \]
+    and in the $m \to \infty$ limit we get $I$ since $T$ is convergent.
+    Thus $(I-T)^{-1} = \lim_{m \to \infty} S_m$.
+\end{proof}
+
+\begin{theorem}[]
+    For any $\mbf{x}^{(0)} \in \R^n$, the sequence $\left\{ \mbf{x}^{(k)} \right\}$ defined by 
+    \[ \mbf{x}^{(k)} = T\mbf{x}^{(k-1)} + \mbf{c}, \qquad k \geq 1 \]
+    converges to the unique solution of $\mbf{x} = T \mbf{x} + \mbf{c}$ if and only if $\rho(T) < 1$.
+\end{theorem}
+
+\begin{proof}
+    In-class exercise.
+    See slides.
+\end{proof}
+
+\section{Lecture 12}
+more with this!
+
+\begin{corollary}[]
+    If $\| T \| < 1$ for any natural norm and $\vec c$ is a given vector, then the sequence $\{ \vec x^{(k)} \}$ defined by $\vec x^{(k)} = T \vec x^{(k-1)} + \vec c$ converges fro any $\vec x^{(0)} \in \R^n$ to a vector $\vec x \in \R^n$ with $\vec x = T \vec x + \vec c$ and the following error bounds hold:
+    \begin{enumerate}[label=(\alph*)]
+        \item $\| \vec x - \vec x^{(k)} \| \leq \| T \|^{k} \| \vec x^{(0)} - \vec x \|$.
+        \item $\| \vec x - \vec x^{(k)} \| \leq \frac{\| T \|^2}{1 - \| T \|} \| \vec x^{(1)} - \vec x^{(0)} \|$.
+    \end{enumerate}
+\end{corollary}
+
+\begin{theorem}[]
+    If $A$ is strictly diagonally dominant, then for any choice of $\vec x^{(0)} \in \R^n$, both the Jacobi and Gauss-Seidel methods give sequences $\{ \vec x^{(k)} \}$ that converge to the unique solution of $A \vec x = \vec b$.
+\end{theorem}
+
+\begin{theorem}[]
+    If $a_{ij} \leq 0$ for each $i \neq j$ and $a_{ii} > 0$ for each $i = 1, 2, \ldots, n$, then exactly one of the following statements holds.
+    \begin{enumerate}[label=(\alph*)]
+        \item $0 \leq \rho(T_{GS}) < \rho(T_J) < 1$.
+        \item $1 < \rho(T_J) < \rho(T_{GS})$.
+        \item $\rho(T_J) = \rho(T_{GS}) = 0$.
+        \item $\rho(T_J) = \rho(T_{GS}) = 1$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{definition}[]
+    Suppose $\tilde x \in \R^n$ is an approximation to the solution of the linear system defined by $A \vec x = \vec b$.
+    The residual vector ...
+\end{definition}
+
+Relaxation techniques---introduce a ``relaxation parameter'' $\omega$ to the Gauss-Seidel that quantifies how much we'll overshoot (or undershoot) the solution space $E_i$ when we iterate:
+\[ x_i^{(k)} = x_i^{{(k-1)}} + \omega \frac{r_{(i)i}^{(k)}}{a_{ii}}.  \]
+The relaxation method thus has the form $x^{(k)} = T_\omega x^{(k-1)} + c_\omega$, where $T$ and $c$ are defined in the slides!
+
+\begin{theorem}[]
+    If $a_{ii} \neq 0$ for each $i = 1, 2, \ldots, n$, then $\rho(T_\omega) \geq 1 |\omega - 1|$.
+    This implies that the relaxation method can converge only if $0 < \omega < 2$.
+\end{theorem}
+
+\begin{theorem}[]
+    If $A$ is positive definite and $0 < \omega < 2$ then the relaxation method converges for any choice of initial approximate vector $x^{(0)}$.
+\end{theorem}
+
+\begin{theorem}[]
+    If $A $is positive definite and tridiagonal (diagonal, above, below), then $\rho(T_{GS}) = [\rho(T_J)]^2 < 1$, and the optimal choice of $\omega$ for the relaxation method is
+    \[ \omega = \frac{2}{1 + \sqrt{1 - [\rho(T_J)]^2}} \]
+    and with this choice of $\omega$, we have $\rho(T_\omega) = \omega - 1$.
+\end{theorem}
+
+Kaczmarz---see slides.
+
+\section{Lecture 13}    % error bounds, iterative refinement, conjugate gradient
+Poor approximations don't necessarily yield large residual vectors---see slides for an example.
+
+\begin{theorem}[]
+    ((Relationship between residual and error))
+\end{theorem}
+
+\begin{definition}[Condition number]
+    The condition number of the nonsingular matrix $A$ relative to a norm $\| \cdot \|$ is
+    \[ \mathcal K(A) = \| A \| \| A^{-1} \|. \]
+\end{definition}
+
+Note that $\mathcal K(A) \geq 1$ for all $A$.
+We say a matrix is well-conditioned if $\mathcal K(A)$ is near one and ill-conditioned when $\mathcal K(A)$ is significantly larger than one.
+
+\section{Lecture 14}
+some stuff i missed...
+
+\section{Lecture 15}
+
+
+
 
 \end{document}
