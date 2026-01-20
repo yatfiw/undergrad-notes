@@ -86,11 +86,13 @@ Contents are below, excluding the intentionally incomplete notes.
  </tr>
 </table>
 
-The two courses in `unfinished` are there for different reasons.
+The three courses in `unfinished` are there for different reasons.
 * ASTR122 High-Energy Astrophysics (SP25).
 The existing notes are incredibly messy and incomplete and I don't really want to deal with that.
 * PHYS164 Particle Physics (SP25).
 I dropped this one after a couple of weeks.
+* MATH165 Numerical Analysis (FA25).
+I lost the motivation to take notes after a while. I may fill them in with the lecture notes later.
 
 Also, I started work on this repo after already having finished the following courses.
 Maybe I'll get around to them in the future.
