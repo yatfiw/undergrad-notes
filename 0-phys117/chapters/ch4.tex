@@ -1,0 +1,165 @@
+\documentclass[../p117main.tex]{subfiles}
+\graphicspath{{\subfix{../figures/}}}
+
+\begin{document}
+
+\chapter{Quantum Statistics}
+\section{Partition Functions and Occupancies}
+Consider an $N$-particle system with quantized energies $\epsilon_i$ and respective occupancies $n_i$ satisfying $N = \sum_{i} n_i$.
+The general partition function is
+\[ Z = \sum_{\{ n_i \}} e^{-\beta \sum_{i} n_i \epsilon_i}, \]
+and in situations where we don't want to deal with the $N$-restriction, we use the grand partition function
+\[ \mathcal Z = \sum_{\{ n_i \}} e^{-\beta \sum_{i} n_i \epsilon_i + \alpha \sum_{i} n_i}. \]
+The occupancy numbers satisfy
+\[ \overline{n_i} = -\frac{1}{\beta} \frac{\partial \ln Z}{\partial \epsilon_i} = -\frac{1}{\beta} \frac{\partial \ln \mathcal Z}{\partial \epsilon_i}, \qquad \overline{\Delta n_i^2} = -\frac{1}{\beta} \frac{\partial \overline{n_i}}{\partial \epsilon_i}. \]
+This is just about the best we can do without specifying the kind of particle we're working with.
+Based on observation, there are four cases we need to consider; we'll compute the partition function and $\overline{n_i}$ of each.
+
+\subsection*{Maxwell-Boltzmann Statistics}
+In the classical case we have a fixed number of distinguishable particles, meaning permutations of particles at each energy level are distinguishable.
+So the partition function is
+\[ Z = \sum_{n_1, n_2, \ldots = 0}^{N} \! \frac{N!}{n_1! n_2! \cdots} e^{-\beta \sum_{i} n_i \epsilon_i} = \left( e^{-\beta \epsilon_1} + e^{-\beta \epsilon_2} + \cdots \right)^N. \]
+The parenthetical is the single-particle partition function $\xi$, so notice how we aren't dividing by $N!$ because the particles are distinguishable.
+Now, going through the mechanic of the partial derivatives gives
+\[ \overline{n_s} = \frac{N e^{-\beta \epsilon_s}}{\sum_{i} e^{-\beta \epsilon_i}}, \qquad \overline{\Delta n_s^2} = \overline{n_s} - \frac{\overline{n_s}^2}{N}. \]
+So for systems with $N \gg 1$ and $n_i \gg 1$ we have
+\[ \frac{\overline{\Delta n_s^2}}{\overline{n_s}^2} = \frac{1}{\overline{n_s}} - \frac{1}{N} \ll 1. \]
+
+\subsection*{Photon Statistics}
+In the massless-boson case we have an arbitrary number of indistinguishable, bosonic particle in the system.
+The partition function is   \vspace{-12pt}
+\begin{align*}
+    Z &= \sum_{n_1, n_2, \ldots = 0}^{\infty} \!\!\! e^{-\beta n_1 \epsilon_1} e^{-\beta n_2 \epsilon_2 \cdots} \\
+    &= \frac{1}{1 - e^{-\beta \epsilon_1}} \frac{1}{1 - e^{-\beta \epsilon_2}} \cdots, \\
+    \ln Z &= - \sum_{i} \ln (1 - e^{-\beta \epsilon_i}).
+\end{align*}
+We get the averages
+\[ \overline{n_s} = \frac{1}{e^{\beta \epsilon_s} - 1}, \qquad \overline{\Delta n_s^2} = \frac{e^{\beta \epsilon_s}}{(e^{\beta \epsilon_s} - 1)^2}, \]
+and so
+\[ \frac{\overline{\Delta n_s^2}}{\overline{n_s}^2} = \frac{1}{\overline{n_s}}. \]
+
+\subsection*{Bose Statistics}
+In the massive-boson case we have a fixed number of indistinguishable, bosonic particles.
+The combination of these qualities makes the restricted sum pretty nasty, so we'll use the grand partition function instead:
+\begin{align*}
+    \mathcal Z &= \sum_{n_1, n_2, \ldots = 0}^{\infty} \!\!\! e^{-\beta \sum_{i} n_i \epsilon_i - \alpha \sum_{i} n_i}, \\
+    \ln \mathcal Z &= -\sum_{i} \ln (1 - e^{-\beta \epsilon_s - \alpha}).
+\end{align*}
+So the averages are
+\[ \overline{n_s} = \frac{1}{e^{\beta \epsilon_s + \alpha} - 1}, \qquad \frac{\overline{\Delta n_s}^2}{\overline{n_s}^2} = 1 + \frac{1}{\overline{n_s}}. \]
+
+\subsection*{Fermi-Dirac Statistics}
+In the fermion case we have a fixed number of indistinguishable, fermionic particles.
+The grand partition function is     \vspace{-12pt}
+\begin{align*}
+    \mathcal Z &= \sum_{n_1, n_2, \ldots = 0}^{1} e^{-\beta \sum_{i}^{} n_i \epsilon_i - \alpha \sum_{i}^{} n_i} \\
+    &= \left( 1 + e^{-\beta \epsilon_1 - \alpha} \right) \left( 1 + e^{-\beta \epsilon_2 - \alpha} \right) \cdots, \\
+    \ln \mathcal Z &= \sum_{i}^{} \ln (1 + e^{-\beta \epsilon_i - \alpha}).
+\end{align*}
+The averages are
+\[ \overline{n_s} = \frac{1}{e^{\beta \epsilon_s + \alpha} + 1}, \qquad \frac{\overline{\Delta n_s}^2}{\overline{n_s}^2} = -1 + \frac{1}{\overline{n_s}}. \]
+
+\subsection*{Unification}
+Seeing similarities in the occupancy numbers, we can write down expressions for the bosons (top) and fermions (bottom) together with
+\[ \overline{n_s} = \frac{1}{e^{\beta \epsilon_s + \alpha} \mp 1}, \qquad \frac{\overline{\Delta n_s}^2}{\overline{n_s}^2} = \pm 1 + \frac{1}{\overline{n_s}}. \]
+We can recover the Maxwell-Boltzmann occupancies by taking $e^{\beta \epsilon_s + \alpha} \gg 1$ and imposing the $N$-condition.
+Looking at the partition functions, we can write
+\begin{align*}
+    \ln \mathcal Z &= \mp \sum_{i}^{} \ln \left( 1 \mp e^{-\beta \epsilon_i - \alpha} \right), \\
+    \intertext{with $\alpha = 0$ for photons. Taking the $e^{-\beta \epsilon_s - \alpha} \ll 1$ limit:}
+    &\simeq e^{-\alpha} \sum_{i}^{} e^{-\beta \epsilon_i} \\
+    &\simeq \frac{N}{\sum_{i}^{} e^{-\beta \epsilon_i}} \sum_{i}^{} e^{-\beta \epsilon_i} = N.
+\end{align*}
+Using this to recover the partition function is
+\begin{align*}
+    \ln Z &\simeq \ln \mathcal Z + \alpha N \\
+    &= N + N \left( -\ln N + \ln \sum_{i} e^{-\beta \epsilon_i} \right) \\
+    &= N - N \ln N + N \ln \xi \\
+    &\simeq \ln \frac{\xi^{N}}{N!}.
+\end{align*}
+So all of these cases are consistent with one another!
+This is the most we can do without specifying the energy levels, though, so let's go case-by-case again.
+
+\section{Photon Gases}
+Consider a photon gas in a cubic container of side length $L$.
+With (arbitrarily chosen) Dirichlet boundary conditions, the electromagnetic waves satisfy $k_i = n_i \pi / L$, meaning
+\[ p = \hbar k = \frac{\hbar \pi n}{L}, \qquad \epsilon = pc = \frac{\hbar \pi c n}{L}. \]
+Like in the Debye model, it will be useful for us to be able to sum over all energy levels $\epsilon_s$.
+So, as a template, we can write
+\begin{align*}
+    2\sum_{i}^{} \;&\longrightarrow\; 2\int_{+} dn_x \, dn_y \, dn_z \\
+    &= \frac{2V}{8\pi^3} \int_+ 4\pi k^2 dk \\
+    &= \frac{V}{\pi^2 c^3} \int_{0}^{\infty} \omega^2 d\omega,
+\end{align*}
+where the factor of 2 has been introduced to account for the two spin states of the photon.
+This puts us in a position to compute the partition function, but it'll be easier to just skip to the energy:
+\[ \overline E = \frac{V}{\pi^2 c^3} \int_{0}^{\infty} \omega^2 d\omega \, \overline n_s(\hbar \omega) = \frac{V}{\pi^2 c^3} \int_{0}^{\infty} \omega^2 d\omega \, \frac{\hbar \omega}{e^{\beta \hbar \omega} - 1}. \]
+We define the Planck distribution, the energy density around $\omega$ in frequency space:
+\[ u(\omega) = \frac{\hbar}{\pi^2 c^3} \frac{\omega^3}{e^{\beta \hbar \omega} - 1}. \]
+The maximum of this distribution satisfies $\hbar \omega_\textrm{max} / kT \approx 3$, a result known as Wien's law.
+We also note that the total energy density is found by integrating $u(\omega)$ over all space to get
+\[ U = \frac{(kT)^{4} \pi^2}{15(c\hbar)^3}. \]
+Continuing on, suppose we mark out an area $\Delta a \ll L^2$ on the wall.
+We'd like to determine the total amount of energy per time per area that is incident on $\Delta a$.
+So consider a small, spherical volume element a distance $R$ from the area; the fraction of photons in this volume aimed at the area is given by $\Delta a \, \cos \theta / 4\pi R^2$, meaning
+\[ dE_\textrm{vol.} = \frac{\Delta a \, \cos \theta}{4\pi R^2} \cdot U \,d(\textrm{vol}.), \]
+and integrating over all such volume elements gives
+\[ \Delta E = \int_{0}^{2\pi} \int_{0}^{\pi / 2} \frac{c}{4\pi} \sin \theta \cos \theta \, \frac{(kT)^{4} \pi^2}{15(c\hbar)^3} \Delta a \, dt \, d\theta \,d\phi. \]
+Dividing by $dt$ and $\Delta a$ gives the energy flux
+\[ \Phi = \sigma_B T^4, \qquad \sigma_B = \frac{2\pi^5}{15} \frac{k^{4}}{c^2 h^3}, \]
+where $\sigma_B$ is called the Stefan-Boltzmann constant.
+
+Suppose a body absorbs a fraction $e < 1$ (called its emissivity) of the photons of frequency $\omega$ hitting it.
+Then by conservation of energy it must satisfy
+\[ \frac{dE_\textrm{in}}{dt} = \frac{dE_\textrm{out}}{dt} = e \cdot \Delta a \frac{\hbar}{4\pi^2 c^2} \frac{\omega^3}{e^{\beta \hbar \omega} - 1} \,d\omega, \]
+and so the body must emit radiation according to the flux spectrum
+\[ \phi_\textrm{em} d\omega = e \cdot \frac{\hbar}{4\pi^2 c^2} \frac{\omega^3}{e^{ \beta \hbar \omega} - 1}. \]
+If $e = 1$ then this radiation is called blackbody radiation.
+
+\section{Fermi Gases}
+Consider, now, a fermi gas in a side-$L$ cubic container.
+The energies of our particles are quantized by
+\[ p = \hbar k = \frac{\hbar \pi n}{L}, \qquad \epsilon = \frac{p^2}{2m} = \frac{\hbar^2 \pi^2 n^2}{2mL^2}. \]
+Assuming a spin-1/2 particle, tt follows that the measure is
+\begin{align*}
+    2\sum_{i}^{} \;&\longrightarrow\; \int \frac{2V}{\pi^3} \frac{4\pi k^2 dk}{8}. \\
+    \intertext{Writing this in terms of energy using the $\epsilon$ above:}
+    &= \frac{V \sqrt{2}}{\pi^2} \frac{m^{3 / 2}}{\hbar^3} \int_{0}^{\infty} \epsilon^{1 / 2} d\epsilon.
+\end{align*}
+Before continuing, note that in the low-temperature limit the occupancy number
+\[ \overline{n_s} = \frac{1}{e^{\beta(\epsilon_s - \mu)} + 1} \]
+looks like a step function.
+At zero temperature we have $\mu(0) = \mu_0$, and this represents the energy required to add one particle to the system.
+So in the limit we have $\overline{n_s} = 1$ for energies below $\mu_0$ and $\overline{n_s} = 0$ for energies above.
+(We call the temperature defined by $\mu_0 = kT_F$ the Fermi temperature.)
+The Fermi energy $\epsilon_F = \mu_0$ then must satisfy
+\[ N = \int_{0}^{\epsilon_F} \frac{\sqrt{2} V m^{3 / 2}}{\pi^2 \hbar^3} \epsilon^{1 / 2} d\epsilon, \]
+and we could evaluate this integral to find that
+\[ \mu_0 = \epsilon_F = \frac{\hbar^2}{2m} \left( 3\pi^2 \frac{N}{V} \right)^{2 / 3}. \]
+
+\section{Bose Gases}
+The momentum and energy associated with a bose gas are the same as for a fermi gas.
+Assuming zero total spin, the measure differs from the fermi one by exactly a factor of two:
+\[ \sum_{s}^{} \;\longrightarrow\; \int \frac{V}{\pi^3} \frac{4\pi k^2 dk}{8} = \int_{0}^{\infty} \frac{Vm^{3 / 2}}{\sqrt{2} \pi^2 \hbar^3} \sqrt{\epsilon} \,d\epsilon. \]
+In the high-$\epsilon$ limit in which the energies are tightly packed, then, the summation $N = \sum_{s}^{} \overline{n_s}$ turns into
+\[ N = \int_{0}^{\infty} \frac{Vm^{3 / 2}}{\sqrt{2} \pi^2 \hbar^3} \frac{\epsilon^{1 / 2}}{e^{\beta(\epsilon - \mu)}} \,d\epsilon. \]
+We note that a plot of $\overline{n_s}$ against $\epsilon$ produces an asymptote at $\epsilon = \mu$, indicating that the bosons like to bunch up at the lower energy levels, unbound by Fermi exclusion.
+
+This is fine for high temperatures, but potentially problematic at low ones.
+Given this piling-up behavior, and given that $\mu \to 0$ in the low-temperature limit, we can see that there is a critical $T_c$ at which the particles begin settling at their ground state $\epsilon \sim 0$.
+This is the temperature at which $\mu(T_c) = 0$.
+
+Let's decompose $N = N_0 + N_\textrm{exc}$, where $N_0$ is the number of ground-state particles and $N_\textrm{exc}$ is the rest.
+We can determine $T_c$ by setting
+\begin{align*}
+    N_\textrm{exc} \simeq N &= \frac{Vm^{3 / 2}}{\sqrt{2} \pi^2 \hbar^3} \int_{0}^{\infty} \frac{e^{1 / 2}}{e^{\beta_c(\epsilon)} - 1} \,d\epsilon \\
+    &= \frac{2V}{\sqrt{\pi}} \left( \frac{2\pi mk T_c}{h^2} \right)^{3 / 2} \int_{0}^{\infty} \frac{\sqrt{x}}{e^{x} - 1} \,dx.
+\end{align*}
+We'll call the value of this integral $y^{3 / 2} \simeq 2.612$, and so we can determine the critical temperature as
+\[ kT_c = \frac{h^2}{2\pi m y} \left( \frac{N}{V} \right)^{2 / 3} \;\implies\; N_\textrm{exc}(T) = N \left( \frac{T}{T_c} \right)^{3 / 2}, \]
+where to determine $N_\textrm{exc}$ we've evaluated its integral.
+It follows that
+\[ N_0 = N - N_\textrm{exc} = N \left[ 1 - \left( \frac{T}{T_c} \right)^{3 / 2} \right]. \]
+The material resulting from this phenomenon is called a Bose-Einstein condensation.
+
+\end{document}

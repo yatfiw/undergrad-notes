@@ -1,0 +1,353 @@
+\documentclass[../p117main.tex]{subfiles}
+\graphicspath{{\subfix{../figures/}}}
+
+\begin{document}
+
+\chapter{The General Treatment}
+\section{Partial Derivatives}
+Before diving into the general treatment of statistical mechanics, we'll make a couple of notes on important identities involving partial derivatives.
+
+Suppose we have three independent macroparameters $Z_0, Z_1, Z_2$, and suppose there is some $f$ such that
+\[ f(Z_0, Z_1, Z_2) = 0. \]
+This implies that we can write either $Z_0(Z_1, Z_2)$ or $Z_1(Z_0, Z_2)$.
+In these cases we can write the respective differentials \vspace{-10pt}
+\begin{align*}
+     dZ_0 &= \left( \frac{\partial Z_0}{\partial Z_1} \right)_{Z_2} \!\!\! dZ_1 + \left( \frac{\partial Z_0}{\partial Z_2} \right)_{Z_1} \!\!\! dZ_2, \\
+     dZ_1 &= \left( \frac{\partial Z_1}{\partial Z_0} \right)_{Z_2} \!\!\! dZ_0 + \left( \frac{\partial Z_1}{\partial Z_2} \right)_{Z_0} \!\!\! dZ_2.
+\end{align*}
+These must be mathematically consistent with one another.
+Substituting bottom into top gives
+\[ dZ_0 = \left( \frac{\partial Z_0}{\partial Z_1} \right)_{Z_2} \left( \frac{\partial Z_1}{\partial Z_0} \right)_{Z_2} dZ_0 + \left( \frac{\partial Z_0}{\partial Z_1} \right)_{Z_2} \left( \frac{\partial Z_1}{\partial Z_2} \right)_{Z_0} dZ_2 + \left( \frac{\partial Z_0}{\partial Z_2} \right)_{Z_1} dZ_2. \]
+In order for the $dZ_0$ to have consistent coefficients on either side,
+\[ \left( \frac{\partial Z_0}{\partial Z_1} \right)_{Z_2} \left( \frac{\partial Z_1}{\partial Z_0} \right)_{Z_2} = 1. \]
+The other two terms should cancel, meaning
+\[ \left( \frac{\partial Z_0}{\partial Z_1} \right)_{Z_2} \left( \frac{\partial Z_1}{\partial Z_2} \right)_{Z_0} = -\left( \frac{\partial Z_0}{\partial Z_2} \right)_{Z_1} \;\implies\; \left( \frac{\partial Z_0}{\partial Z_1} \right)_{Z_2} \left( \frac{\partial Z_1}{\partial Z_2} \right)_{Z_0} \left( \frac{\partial Z_2}{\partial Z_0} \right)_{Z_1} = -1, \]
+where we've applied that first identity involving only two partials.
+
+\section{The Microcanonical Ensemble}
+Consider an arbitrary complex system.
+The multiplicity of microstates in a fixed macrostate is denoted
+\[ \Omega(E, X_1, X_2, \ldots), \]
+where $X_1, X_2, \ldots$ are some extensive macroparameters.
+Assuming this multiplicity is combinatorially well-defined, we can use it to write the entropy
+\[ S(E, X_1, X_2, \ldots) = k \ln \Omega(E, X_1, X_2, \ldots). \]
+By the ergodic hypothesis, the probability associated with each microstate is $P_r = 1 / \Omega_\textrm{tot}$.
+We will assume that $S$ is both monotonically increasing (all partials are positive) and concave down (all eigenvalues of the derivative matrix are negative).
+In practice, $\Omega$ will almost always look like a power law in each macroparameter, so this won't be a problem.
+
+To keep things interesting, suppose we have two complex systems $a,b$ which, without loss of generality, are allowed to exchange $E$ and all of the $X_i$.
+Since we have the constraints
+\[ E = E_a + E_b, \qquad X_i = X_i^a + X_i^b \quad\forall \; i = 1, 2, \ldots, \]
+the multiplicity is
+\[ \Omega(E_a, X_1^a, X_2^a, \cdots) = \Omega_a(E_a, X_1^a, X_2^a, \ldots) \Omega_b(E - E_a, \, X_1 - X_1^a, \, X_2 - X_2^a, \, \cdots). \]
+The corresponding probability distribution is $P(E_a, X_1^a, X_2^a, \cdots) = \Omega(E_a, X_1^a, X_2^a, \cdots) / \Omega_\textrm{tot}$.
+We can see that $S = S_a + S_b$, meaning $P = e^{S / k} / \Omega_\textrm{tot}$; this suggests we do a second-order Taylor expansion of $S$, about its maximum, in each of its parameters:
+\begin{align*}
+    S &= S_0 + \frac{\partial S}{\partial E_a} \Big|_0 (E_a - E_a^{(0)}) + \sum_{i}^{} \frac{\partial S}{\partial X_i} \Big|_0 (X_i^a - X_i^{a(0)}) + \frac{1}{2} \frac{\partial^2 S}{\partial E_a^2} \Big|_a (E_a - E_a^{(0)})^2 \\
+    &\qquad\quad + \sum_{i}^{} \frac{\partial^2 S}{\partial E_a \partial X_i^a} \Big|_0 (E_a - E_a^{(0)})(X_i^a - X_i^{a(0)}) + \frac{1}{2} \sum_{i,j}^{} \frac{\partial S}{\partial X_i^a \partial X_j^a} (X_i^a - X_i^{a(0)}) (X_j^a - X_j^{a(0)}).
+\end{align*}
+Each of the first partial derivatives must be zero, so the chain rule gives us the equilibrium conditions
+\[ \frac{\partial S_a}{\partial E_a} \Big|_0 = \frac{\partial S_b}{\partial E_b} \Big|_0, \qquad \frac{\partial S_a}{\partial X_i^a} \Big|_0 = \frac{\partial S_b}{\partial X_i^b} \Big|_0. \]
+We therefore define the temperature $1 / T = (\partial S / \partial E)_\textrm{oth.}$, along with the other
+\[ \frac{y_i}{T} = - \left( \frac{\partial S}{\partial X_i} \right)_\textrm{oth.} \]
+Such a relationship between the extensive $X_i$ and the intensive $y_i$ is called an equation of state.
+(We often write $(X_1, y_1) = (V, \, -p)$, $(X_2, y_2) = (N, \mu)$, and so on.)
+
+We can work with the fundamental relation $S(E, X_1, X_2, \ldots)$, but it's often more useful to work with the ``energy picture'' $E(S, X_1, X_2, \ldots)$.
+We will see that this is (arguably) the more natural choice, so define $S = X_0$ so that $T = (\partial E / \partial S)_\textrm{oth.}$ and
+\begin{align*}
+    y_i &= -T \left( \frac{\partial S}{\partial X_i} \right)_\textrm{oth.} \\
+    &= - \left( \frac{\partial E}{\partial S} \right)_\textrm{oth.} \left( \frac{\partial S}{\partial X_i} \right)_\textrm{oth.} \\
+    &= \left( \frac{\partial E}{\partial X_i} \right)_\textrm{oth.}.
+\end{align*}
+If we also define $y_0 = T$ then we can package all this into
+\[ y_i = \left( \frac{\partial E}{\partial X_i} \right)_\textrm{oth.}. \]
+Maximizing $S$ maps onto minimizing $E$, and so equilibrium occurs when the $y_i$ in all component systems are equal.
+Just like the fundamental relation $S(E, X_1, X_2, \ldots)$, the energy picture $E(\mbf{X}_i)$ gives us all the information we need to describe everything happening in our system.
+But it hinges on being able to actually compute $E(X_i)$, which often isn't so easy, so we'll now look at another set of energy pictures, together called the canonical ensemble.
+
+\section{The Canonical Ensemble}
+Suppose system $a$ is allowed to exchange $E, X_i$ with a much larger reservoir $b$.
+We have
+\begin{align*}
+    P_r^{(a)} &= \frac{1}{\Omega_\textrm{tot}} \cdot 1 \cdot \Omega_b(E - E_a, X_1 - X_1^a, \ldots) \\
+    \ln P_r^{(a)} &= -\ln \Omega_\textrm{tot} + \ln \Omega_b(E - E_a, X_1 - X_1^a, \ldots). \\
+    \intertext{Now we Taylor expand around the very small $E_a, X_i^a = 0$. Defining $\mathcal G = -\ln \Omega_\textrm{tot} + \ln \Omega_b(E, X_1, \ldots)$,}
+    &\simeq \mathcal G + \frac{\partial \ln \Omega_b(E - E_a, \, X_1 - X_1^a, \, \ldots)}{\partial E_a} \Big|_0 E_a + \sum_{i}^{} \frac{\partial \ln \Omega_b (E - E_a, \, X_i - X_i^a, \, \ldots)}{\partial X_i^1} \Big|_0 \\
+    &= \mathcal G - \frac{\partial \ln \Omega_b}{\partial E_b} \Big|_0 E_a - \sum_{i}^{} \frac{\partial \Omega_b}{\partial X_i^b} \Big|_0 X_i^a \\
+    &= \mathcal G - \frac{1}{k} \frac{\partial S_b}{\partial E_b} \Big|_0 E_a - \sum_{i}^{} \frac{1}{k} \frac{\partial S_b}{\partial X_i} \Big|_0 X_i^a \\
+    &= \mathcal G - \frac{1}{kT} E_a + \sum_{i}^{} \frac{y_i}{kT} X_i^a.
+\end{align*}
+The probability is
+\[ P_r^{(a)} = \frac{\exp \left( -\beta E_a + \sum_{i}^{} \beta y_i X_i^a \right)}{\sum_{r}^{} \exp \left( -\beta E_r + \sum_{i}^{} \beta y_i X_i^r \right)}, \]
+and so we define the partition function
+\[ Z(T, y_1, y_2, \ldots) = \sum_{r}^{} \exp \left( -\beta E_r - \sum_{i}^{} \alpha_i X_i^r \right), \qquad \alpha_i = -\beta y_i, \]
+and the ``energy'' function
+\[ \Phi(T, y_1, y_2, \ldots) = -kT \ln Z. \]
+All of the physics we care about can be extracted from $\Phi$ by differentiation.
+For example:
+\begin{align*}
+    \overline E &= \sum_{r}^{} P_r E_r = -\frac{\partial \ln Z}{\partial \beta} = \frac{\partial (\beta \Phi)}{\partial \beta}, \\
+    \overline{X_i} &= \sum_{r}^{} P_r X_i^{r} = -\frac{\partial \ln Z}{\partial \alpha_i} = -\frac{\partial \Phi}{\partial y_i}.
+\end{align*}
+Note that this $\Phi$ is not just one energy picture, but rather a set of several pictures depending on the set of macroparameters we allow to exchange.
+We can build these pictures by starting with $E(X, X_i)$ and ``substitute'' $X \to y$ using the Legendre transform
+\[ \Phi(y, X_i) = E(X, X_i) - yX. \]
+We've already seen one way in which $X$ and $y$ are related.
+We could take the differential of either side of the transform and match coefficients to get a couple of other relations, forming the complete set
+\[ y = \left( \frac{\partial E}{\partial X} \right)_{X_i}, \qquad X = -\left( \frac{\partial \Phi}{\partial y} \right)_{X_i}, \qquad \left( \frac{\partial E}{\partial X_i} \right)_\textrm{oth.} \!\!\! = \left( \frac{\partial \Phi}{\partial X_i} \right)_\textrm{oth.}. \]
+These four equations are the ones that define the Legendre transform.
+
+Each choice of substitution $X \to y$ gives us a different energy picture $\Phi$, and the parameters we choose to substitute are precisely the ones we allow to be exchanged with the reservoir.
+There are at least four common choices here.
+In each case, suppose we start with $E(S, V, N)$.
+
+\begin{center}
+\begin{tabular}{|c|c|l|}
+    \hline
+    & Exchange & \hspace{2.2cm} Transform \\
+    \hline
+    Helmholtz F.E. & $E$ & $F(T,V,N) = E(S,V,N) - TS$ \\
+    \hline
+    Enthalpy & $V$ & $H(S,p,N) = E(S,V,N) - (-p)V$ \\
+    \hline
+    Gibbs F.E. & $E,V$ & $G(T,p,N) = E(S,V,N) - TS - (-p)V$ \\
+    \hline
+    Grand F.E. & $E,V$ & $\Phi(T,V,\mu) = E(S,V,N) - TS - \mu N$ \\
+    \hline
+\end{tabular}
+\end{center}
+
+Notice how maximizing $S$ is equivalent to minimizing $\Phi$.
+For example, suppose we allow the transfer of $E$; taking $E_R \sim E$, \vspace{-10pt}
+\begin{align*}
+    S &= S_S(E_S) + \left( S_R(E) + \frac{\partial S_R}{\partial E_R}_{E_R = E} \!\!\! (E_R - E) + \cdots \right) \\
+    &= \frac{1}{T} (TS_S - E_S) + S_R = S_R - \frac{F_S}{T}.
+\end{align*}
+There's one more set of relations we'll consider, this time taking advantage of the equality of mixed partials.
+Pick one quantity from each of the pairs $(S,T)$ and $(V,p)$, say $S,V$, and look at the mixed partials of the corresponding energy picture:
+\[ \frac{\partial^2 E}{\partial V \partial S} = \frac{\partial^2 E}{\partial S \partial V} \;\implies\; \left( \frac{\partial T}{\partial V} \right)_S = -\left( \frac{\partial p}{\partial S} \right)_V. \]
+The other three look very similar:
+\[ \left( \frac{\partial T}{\partial p} \right)_S = \left( \frac{\partial V}{\partial S} \right)_p, \qquad
+\left( \frac{\partial S}{\partial V} \right)_T = \left( \frac{\partial p}{\partial T} \right)_V, \qquad
+\left( \frac{\partial S}{\partial p} \right)_T = -\left( \frac{\partial V}{\partial T} \right)_p. \]
+A useful mnemonic for these relations has to do with the grid below.
+\[
+\begin{array}{cc}
+    V & T \\
+    S & p
+\end{array}
+\]
+The idea is to use the entries of the grid to form a $\sqcup$ symbol, where each L represents a partial derivative.
+If the $\sqcup$ is sideways, we introduce a negative.
+
+\section{Fundamentals of Thermodynamics}
+Now we've seen the complete story of equilibrium statistical mechanics---all that remains is to apply this to a bunch of different examples!
+We'll begin with thermodynamics, the historical motivation for statistical mechanics.
+
+An important shift we'll see here is that thermodynamics is fundamentally about change in a system's macroparameters, an inherently non-equilibrium topic.
+To make this tenable, we'll focus on ``quasi-static'' processes: we'll change our macroparameters bit by bit, very gradually over time, so that at any given time it looks like we're in equilibrium.
+
+There are two kinds of quasi-static processes:
+\begin{itemize}[topsep=0pt]
+    \item Reversible ($\Delta S_\textrm{tot} = 0$).
+    Our system evolves into a state that's just as likely as the one we started in, so in some sense that state is more easily ``recovered''.
+
+    \item Irreversible ($\Delta S_\textrm{tot} > 0$).
+    The system evolves into a higher-probability state.
+    It is not likely that we'll recover the initial state.
+\end{itemize}
+Note that non-quasi-static processes satisfy $\Delta S_\textrm{tot} > 0$.
+
+Thermodynamic systems obey four fundamental laws:
+\begin{itemize}[topsep=0pt]
+    \item[0.] If $A$ is in equilibrium with $B$ and $B$ with $C$, then $A$ is in equilibrium with $C$.
+    \item[1.] Let $\Delta Q$ and $\Delta W$ be the ``uncontrolled'' and ``controlled'' energies of a system, respectively called heat and work.
+    Then $\Delta E = \Delta Q + \Delta W$.
+    \item[2.] For a closed system, $\Delta S \geq 0$.
+    \item[3.] For classical systems, if $T \to 0$ then $S \to 0$.
+\end{itemize}
+From a statistical mechanical point of view the 0th law follows from the equality of intensive macroparameters, the 2nd from the ergotic hypothesis, and the 3rd is true for general systems if we allow a nonzero $S \to k \ln \Omega_\textrm{deg}$.
+For the 1st law, suppose a system with energy $E(S, V, N, X)$ evolves quasi-statically with differential
+\[ dE = T \,dS - p \, dV + \mu \, dN + y \, dX. \]
+We define the heat $\dbar Q = T \,dS$, with $\dbar W$ being comprised of the other terms, meaning $dE = \dbar Q + \dbar W$.
+(More generally, we have $\Delta Q \leq T \Delta S$.)
+
+Note that we'll use $\Delta$ for off-equilibrium changes, the exact differential $d$ for changes in functions, and the inexact differential $\dbar$ for changes in quantities that cannot be functions.
+We could show, for example, that $Q(E,V)$ cannot be a function because otherwise the ideal gas equations of state would contradict its Maxwell relation.
+(We can make $\dbar Q$ exact, though, by multiplying by the ``integrating factor'' $1 / T$.)
+
+\begin{example}[]
+    Consider an ideal gas that is confined by a membrane to a small corner of a box.
+    \begin{itemize}[topsep=0pt]
+        \item If we puncture the membrane, the gas violently fills the box with $\Delta Q = \Delta W = 0$ by construction, meaning $\Delta E = 0$.
+        From the energy equation of state we get $\Delta T = 0$, and since $\Delta S > 0$ we have $\Delta S \geq \Delta Q / T$.
+
+        \item If we slowly expand the membrane like a piston, the gas expands quasi-statically.
+        $\Delta T = 0$ by construction, so $dE = 0$; also, $dV > 0$, meaning $\dbar W < 0$.
+        It follows that $\dbar Q > 0$, with $\Delta S_\textrm{univ.} = 0$ if the piston is frictionless and $\Delta S_\textrm{univ.} > 0$ otherwise.
+    \end{itemize}
+\end{example}
+
+For future use we define the heat capacity
+\[ C = \frac{\dbar Q}{dT}. \]
+This quantity changes depending on which parameters are held constant, with the most common choices being $C_V$ and $C_p$.
+For a quasi-static process we have $\dbar Q = T \, dS$, so
+\[ C_V = T \left( \frac{\partial S}{\partial T} \right)_V, \qquad C_p = T \left( \frac{\partial S}{\partial T} \right)_p. \]
+Alternatively, we can write the differentials
+\begin{align*}
+    dE &= \dbar Q - P \,dV \\
+    &= \dbar Q - d(pV) + V \,dp
+\end{align*}
+and divide through by $dT$ to get, respectively,
+\[ C_V = \left( \frac{\partial E}{\partial T} \right)_V, \qquad C_p = \left( \frac{\partial E}{\partial T} \right)_p + p \left( \frac{\partial V}{\partial T} \right)_p. \]
+It will be useful to define the gamma factor $\gamma = C_p / C_V$, which is 5/3 for a monoatomic ideal gas.
+
+\section{Quasi-static Processes}
+Now we'll look at a few different kinds of thermodynamic processes, all quasi-static, that we may want to put systems through under different circumstances.
+In each case we will determine $\Delta S$, $\Delta E$, and we will deduce what combinations of macroparameters are constant.
+Assume an ideal gas throughout.
+\begin{itemize}[topsep=0pt]
+    \item (Adiabatic, $\Delta Q = 0$)
+    We immediately get $dS = 0$, meaning $\Delta S = 0$ and $dE = -p \,dV$.
+    Then
+    \begin{align*}
+        \left( \frac{\partial E}{\partial T} \right)_V dT + \left( \frac{\partial E}{\partial V} \right)_T dV &= -p \,dV, \\
+        \intertext{and using the equations of state,}
+        C_V \,dT + 0 &= -\frac{NkT}{V} \,dV. \\
+        \intertext{Integrating reveals that}
+        VT^{c_V} &= \textrm{const.},
+    \end{align*}
+    where the specific heat $c_V = C_V / Nk$.
+    Alternatively, we can substitute the pressure equation of state to get
+    \[ V \left( \frac{pV}{Nk} \right)^{c_V} = \textrm{const.} \;\implies\; pV^{\gamma} = \mathcal C, \]
+    where we've leveraged the fact that $C_V + Nk = C_p$ from the energy equation of state.
+    Finally, we compute $\Delta E$ by integrating
+    \[ -\int_{i}^{f} p \,dV = -\mathcal C \int_{i}^{f} V^{-\gamma} dV \]
+    to get
+    \[ \Delta E = \frac{1}{\gamma - 1} \left( p_f V_f - p_i V_i \right). \]
+
+    \item (Isothermal, $\Delta T = 0$)
+    We immediately get $\Delta E = 0$, meaning $T \,dS = p \,dV$ and so
+    \[ T \,dS = \frac{NkT}{V} \,dV \;\implies\; \Delta S = Nk \ln \frac{V_f}{V_i}. \]
+    Also note, by the pressure equation of state, that
+    \[ pV = \textrm{const.} \]
+    Before moving on, we'll use this quickly compare the slopes of adiabats and isotherms on a $p$-$V$ diagram:
+    \begin{align*}
+        V^{\gamma} dp + \gamma V^{\gamma - 1}p \,dV = 0 &\;\implies\; \left( \frac{dp}{dV} \right)_\textrm{ad} = -\gamma \frac{p}{V}, \\
+        V \,dp + p \,dV = 0 \;\implies\; \left( \frac{dp}{dV} \right)_\textrm{isoth} = -\frac{p}{V}.
+    \end{align*}
+    Thus adiabats are steeper than isotherms on $p$-$V$ diagrams.
+
+    \item (Isobaric, $\Delta p = 0$)
+    The energy differential is
+    \begin{align*}
+        dE &= \left( \frac{\partial E}{\partial T} \right)_p dT + \left( \frac{\partial E}{\partial p} \right)_T dp \\
+        &= (C_p - Nk) \,dT + 0, \\
+        \Delta E &= (C_p - Nk) (T_f - T_i).
+    \end{align*}
+    As for the entropy, we can use this with the first law to get
+    \begin{align*}
+        dS &= (C_p - Nk) \frac{dT}{T} + \frac{p}{T} \,dV \\
+        &= (C_p - Nk) \frac{dT}{T} + p \, \frac{Nk}{pV} \,dV.
+    \end{align*}
+    Integrating gives
+    \[ \Delta S = C_p \ln \frac{T_f}{T_i}. \]
+    We also note, by the pressure equation of state, that
+    \[ \frac{V}{T} = \textrm{const}. \]
+
+    \item (Isochoric, $\Delta V = 0$)
+    By the first law, $dE = T \,dS = \frac{3}{2} Nk \,dT$.
+    Thus
+    \[ \Delta E = \frac{3}{2} Nk (T_f - T_i) \]
+    and
+    \[ dS = \frac{3}{2} Nk \frac{dT}{T} \;\implies\; \Delta S = \frac{3}{2} Nk \ln \frac{T_f}{T_i}. \]
+    Also, from the pressure equation of state,
+    \[ \frac{p}{T} = \textrm{const}. \]
+\end{itemize}
+
+\section{Engines and Refrigerators}
+Now we'll discuss two kinds of machines: engines, which aim to turn heat into work, and refrigerators, which use work to extract heat.
+We'll once again assume that our medium is an ideal gas whenever possible, and that $N$ is constant so we're working with a two-dimensional macroparameter space.
+
+A common choice of macroparameters is $p,V$.
+Noting that $\dbar W = -p \,dV$, we draw our space with $V$ on the horizontal axis and $p$ on the vertical.
+With this arrangement, the signed area under a trajectory in phase space is $-\dbar W$.
+
+\subsection*{Engines}
+The idea behind an engine is to build a loop in this space in such a way that we extract energy from the system in each cycle.
+In particular, the work $|W|$ associated with a loop is simply the area it encloses, so in our engine we require
+\[ \int \dbar W = W = -|W| < 0. \]
+So we'll need to traverse our $p$-$V$ loop clockwise.
+Also note that $\Delta E = 0$ by construction, meaning there must be a new inflow of heat into the system.
+So we define the efficiency $\epsilon \leq 1$ by
+\[ \epsilon = \frac{|\Delta W|}{Q_\textrm{in}} = 1 - \frac{Q_\textrm{out}}{Q_\textrm{in}}. \]
+The theoretically most efficient engine is called the Carnot engine, formed by two isotherms ($pV = C$) and two adiabats ($pV^{\gamma} = C$).
+We have $Q_\textrm{in}$ along the hot isotherm and $Q_\textrm{out}$ along the cold one.
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{carnot.png}
+\end{center}
+
+At first it seems that the efficiency is described by four pressure $p_1, \ldots, p_4$ and four volumes $V_1, \ldots, V_4$, a pair for each vertex.
+But we can make some simplifications.
+\begin{itemize}[topsep=0pt]
+    \item Since $T$ is constant along isotherms, the pressure equation of state gives $p_1 V_1 =  p_2 V_2$ and $p_3 V_3 = p_4 V_4$.
+    \item Since $pV^{\gamma}$ is constant along adiabats, $p_2 V_2^{\gamma} = p_3 V_3^{\gamma}$ and $p_1 V_1^{\gamma} = p_4 V_4^{\gamma}$.
+    \item Efficiency depends only on changes in our macroparameters, meaning there are two dimensions of translational freedom on the $p$-$V$ diagram.
+\end{itemize}
+So we're left with $8 - 2 - 2 - 2 = 2$ independent macroparameters.
+Let's make them $T_h, T_c$.
+
+We know that $\Delta S = 0$ since $dS$ is exact and we're integrating around a closed loop.
+So
+\[ \Delta S = \Delta S_{12} +  \Delta S_{34} = \frac{Q_\textrm{in}}{T_h} - \frac{Q_\textrm{out}}{T_c} \;\implies\; \frac{Q_\textrm{out}}{Q_\textrm{in}} = \frac{T_c}{T_h}. \]
+It follows that
+\[ \epsilon(T_c, T_h) = 1 - \frac{T_c}{T_h}. \]
+This seems good at a glance, but for practical applications there are three problems.
+\begin{itemize}[topsep=0pt]
+    \item Due to practical limitations, less heat is input and more heat is dissipated than theory suggests.
+    \item The engine runs incredibly slowly if there are low temperature gradients between the engine and the hot/cold media.
+    \item The engine is incredibly inefficient if there are high temperature gradients between these media.
+\end{itemize}
+We introduce the Otto engine, consisting of two adiabats and two isochors, as an improved variation on the Carnot engine.
+We'll define
+\[ p_1V_1^{\gamma} = p_2V_2^{\gamma} = C_1, \qquad p_3V_3^{\gamma} = p_4V_4^{\gamma} = C_4. \]
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{otto.png}
+\end{center}
+
+The work $dW = -p \,dV$ is
+\begin{align*}
+    W &= -\int_1^2 p \,dV - \int_3^4 p\, dV \\
+    &= -\int_{V_1}^{V_2} C_1 V^{-\gamma} dV - \int_{V_3}^{V_4} C_4 V^{-\gamma} dV. \\
+    \intertext{We integrate this, eliminate $p_2, p_3$, and use $V_1 = V_4$ and $V_2 = V_3$ to get}
+    &= \frac{V_1}{\gamma - 1} (p_1 - p_4) \left[ \left( \frac{V_1}{V_2} \right)^{\gamma - 1} - 1 \right].
+\end{align*}
+The heat inflow satisfies $\dbar Q = dE$ on an isochor, so using the equations of state gives
+\[ Q_\textrm{in} = \frac{3}{2} \int_{T_4}^{T_1} Nk \,dT = \frac{3}{2} (Nk T_1 - Nk T_4) = \frac{3}{2} V_1 (p_1 - p_4). \]
+Noting that the $W$ we found is negative, then, we get the efficiency
+\[ \epsilon = \frac{|W|}{Q_\textrm{in}} = \frac{2}{3} \frac{1}{\gamma - 1} \left[ 1 - \left( \frac{V_1}{V_2} \right)^{\gamma - 1} \right]. \]
+For a monoatomic ideal gas this becomes $\epsilon = 1 - (V_1 / V_2)^{2 / 3}$.
+
+\subsection*{Refrigerators}
+Refrigerators are essentially the opposite of engines, forming counterclockwise loops on the $p$-$V$ diagram so that $W > 0$.
+Rather than talk about efficiency, though, we talk about the ``coefficient of performance''
+\[ \eta = \frac{Q_\textrm{in}}{|W|} = \frac{1}{(Q_\textrm{out} / Q_\textrm{in}) - 1}. \]
+Note that this isn't quite the reciprocal of $\epsilon$, since we swap $Q_\textrm{in}$ and $Q_\textrm{out}$ to reflect the reversed flow of energy through our machine.
+For the Carnot fridge, for instance, $Q_\textrm{out} / Q_\textrm{in} = T_h / T_c$.
+
+This is basically the whole story, barring one thing: refrigeration cycles generally rely on phase transitions, which we'll discuss in more detail later.
+For now, zoom in on the $1 \to 4$ ``throttling'' phase---here we have two pistons pushing a substance back and forth through a semipermeable membrane, sending $(p_1, V_1) \leftrightarrow (p_2, V_2)$.
+This process is adiabatic by construction, meaning $\Delta Q = 0$.
+It follows that
+\begin{align*}
+    E_2 - E_1 &= W_{1 \to 2} \\
+    &= p_1 V_1 - p_2 V_2,
+\end{align*}
+which we can rearrange to get $H_2 = H_1$, meaning throttling is a constant-enthalpy process.
+To achieve cooling, we need
+\[ \left( \frac{\partial T}{\partial p} \right)_H \neq 0. \]
+
+\end{document}

@@ -1,0 +1,343 @@
+\documentclass[../p117main.tex]{subfiles}
+\graphicspath{{\subfix{../figures/}}}
+
+\begin{document}
+
+\chapter{States of Matter}
+\section{The Ideal Gas}
+We'll begin our journey into states of matter with a closer examination of gases.
+First, we ask: under what circumstances is it appropriate to approximate a gas as being ideal?
+Heuristically, we simply require that our particles not be ``packed'' too closely together; given the (naive) mean free path $\ell = (V / N)^{1 / 3}$, we can take inspiration from the Heisenberg uncertainty principle to write
+\[ \ell \gg \frac{h}{p}, \]
+where the momenta satisfy the order-of-magnitude estimate $\Delta p \sim p$.
+All we need is an expression for $p$ or, equivalently, an expression for $v$ that we can use to get $p$.
+
+Given a gas with temperature $T$, suppose we want to determine the average number $n$ of particles around position $\mbf{r}$ and velocity $\mbf{v}$ (instead of momentum, to align with convention).
+We know $n(\mbf{r}, \mbf{v}) = C e^{-\beta E}$ for some constant $C$, so we must have
+\[ N = \int C e^{-(\beta m / 2)v^2} d^3r \, d^3v \;\implies\; C = \frac{N}{V} \left( \frac{\beta m}{2\pi} \right)^{3 / 2}. \]
+Since $n(\mbf{r}, \mbf{v})$ is a Gaussian, we can read off $\overline{v_i} = 0$ and $\overline{v_i^2} = 1 / m \beta$ for all dimensions $i$.
+There are other ways of estimating the average velocity of our particles, but they all come out to be proportional to this quantity.
+Thus $p \sim \sqrt{mkT}$, and the regime of validity is
+\[ \frac{h}{\sqrt{mkT}} \ll \left( \frac{V}{N} \right)^{1 / 3}. \]
+
+Now let's look at the exchange of particles between two ideal gases $a,b$ separated by a small hole.
+If the hole is much larger than the mean free path then we can simply write $\mu_a / T_a = \mu_b / T_b$; the process by which this equilibrium is reached is called diffusion.
+But if the hole is much smaller than the mean free path then we have effusion, and we need to be a bit more careful!
+
+The flux of particles upon a wall is given by
+\begin{align*}
+    \Phi &= \frac{1}{\Delta t \Delta A} \int_{0}^{\infty} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} v \Delta t \cos \theta \Delta A \cdot \frac{N}{V} \left( \frac{\beta m}{2\pi} \right)^{3 / 2} e^{-\beta mv^2 / 2} \, d^3 \mbf{v} \\
+    &= \frac{1}{4} \frac{N}{V} \overline v, \\
+    \intertext{where we integrate over all velocities pointing toward the wall. The average speed $\overline v$ can be found using a straightforward integral involving the density $n(\mbf{r}, \mbf{v})$, giving}
+    &= \frac{1}{4} \frac{N}{V} \sqrt{\frac{8kT}{\pi m}} = \frac{p}{\sqrt{2\pi m kT}},
+\end{align*}
+In effusive equilibrium, then,
+\[ \frac{p_a}{\sqrt{T_a}} = \frac{p_b}{\sqrt{T_b}}, \]
+where we've set $\Phi_a = \Phi_b$.
+
+\section{The Equipartition Theorem}
+Now we'll see a convenient way to read off the energy equation of state from a system's per-particle energy!
+Suppose we have an ideal gas with $N$ degrees of freedom, described by the canonical coordinates $(q_i, p_i)$, among them $z$.
+Further suppose the energy is of the form
+\[ E = bz^2 + f, \]
+where $f$ has no $z$-dependency.
+The energy $\varepsilon = bz^2$ associated with the quadratic degree of freedom $z$ satisfies
+\begin{align*}
+    \overline \varepsilon &= \frac{h^{-N} \int dq_1 dq_2 \cdots dp_1 dp_2 \cdots \,\varepsilon e^{-\beta E}}{h^{-N} \int dq_1 dq_2 \cdots dp_1 dp_2 \cdots \, e^{-\beta E}}. \\
+    \intertext{Cancelling the degrees of freedom that don't appear in $\varepsilon$ and applying the derivative trick:}
+    &= -\frac{\partial}{\partial \beta} \ln \int dz \, e^{-\beta bz^2}. \\
+    \intertext{Evaluating gives}
+    &= \frac{1}{2\beta} = \frac{1}{2} kT,
+\end{align*}
+which is completely independent of $b$!
+For a collection of free particles we therefore have the equation of state
+\[ E = 3N \cdot \frac{1}{2} kT, \]
+and in general we multiply the number of degrees of freedom in the per-particle energy by $kT / 2$.
+(For the Einstein solid we have $6N$ degrees, for a diatomic ideal gas we have $5N$ degrees, and so on.)
+
+One other cool thing: if we have $\nu$ degrees of freedom per particle we have
+\[ C_V = \left( \frac{\partial E}{\partial T} \right)_V = \nu N \cdot \frac{1}{2} k, \]
+meaning we can determine $\nu N$ experimentally by measuring the amount of heat a system absorbs per unit temperature at constant volume.
+
+\section{Non-Ideal Gases}
+Now we'll go on a lengthy journey to determine a pressure equation of state for non-ideal gases.
+Suppose the energy is of the form
+\[ E = \sum_{i}^{N} \frac{p_i^2}{2m} + \frac{1}{2} \sum_{i \neq j}^{N} U_{ij}(\mbf{r}_i, \mbf{r}_j), \]
+meaning the partition function is
+\[ Z = \frac{Z_0}{V^{N}} \int d^3 r_1 \cdots d^3 r_N \, \exp \left( -\frac{\beta}{2} \sum_{i \neq j}^{N} U_{ij} \right), \]
+where $Z_0$ is the ideal gas partition function.
+That integral, which we'll call $Z_U$, is pretty unwieldy, so we'll employ a special case of a powerful technique called the ``mean field approximation.''
+This'll end up looking like a chain of approximations that we can stitch together at the end to get an expression that's reasonably close to what we want.
+
+We begin with the observation that
+\[ \overline U = \frac{\int d^3 r_1 \cdots d^3 r_N \, d^3 p_1 \cdots d^3 p_N \, U e^{-\beta E}}{\int d^3 r_1 \cdots d^3 r_N \, d^3 p_1 \cdots d^3 p_N \, e^{-\beta E}} = -\frac{\partial \ln Z_U}{\partial \beta}. \]
+Our goal, then, is to compute $\overline U$ another way and use the result to determine $Z_U$.
+But $\overline U$ is just the sum of all of the $\overline U_{ij}$, all of which take basically the same value $\overline u$ in equilibrium, meaning
+\[ \overline U = \frac{1}{2} \sum_{i \neq j}^{} \overline{U_{ij}} = \frac{1}{2} N(N-1) \overline u \simeq \frac{1}{2} N^2 \overline u. \]
+So our problem reduces to computing $\overline u$.
+But if we define $\mbf{R} = \mbf{r}_1 - \mbf{r}_2$ then
+\[ \overline u = \frac{\int d^3 R \, ue^{-\beta u}}{\int d^3 R \, e^{-\beta u}} = -\frac{\partial \ln \xi_u}{\partial \beta}. \]
+But now we've kicked the can even further down the road.
+So let's determine this single-particle partition function...
+\[ \xi_u = \int d^3 R \, e^{-\beta u} = V + \int d^3 R (e^{-\beta u} - 1). \]
+Our hope is that the integral here, call it $I(\beta)$, will be small and solvable in some weak-interaction limit; we'll defer this to later.
+For now, let's put all the pieces together to get an expression for $Z_U$---first we have
+\begin{align*}
+    \overline u &= -\frac{\partial}{\partial \beta} \ln \xi_u \\
+    &= -\frac{\partial}{\partial \beta} \left[ \ln V + \ln \left( 1 + \frac{I(\beta)}{V} \right) \right] \\
+    &= -\frac{1}{1 + I(\beta) / V} \frac{\partial I(\beta)}{\partial \beta} \frac{1}{V}. \\
+    \intertext{If $I(\beta) / V$ is small then}
+    &\simeq -\frac{1}{V} \frac{\partial I(\beta)}{\partial \beta} \;\implies\; \overline U = -\frac{1}{2} \frac{N^2}{V} \frac{\partial I(\beta)}{\partial \beta}.
+\end{align*}
+Finally, using the differential equation for $Z_U$ from earlier, we can write
+\begin{align*}
+    \ln Z_U &= -\int_{0}^{\beta} \overline U(\beta') d \beta' + N \ln V \\
+    &= \int_{0}^{\beta} \frac{1}{2} \frac{N^2}{V} \frac{\partial I(\beta')}{\partial \beta'} d\beta + N \ln V \\
+    &= \frac{1}{2} \frac{N^2}{V} I(\beta) + N \ln V,
+\end{align*}
+where the constant of integration $N \ln V$ is the value of $\ln Z_U$ when $\beta = 0$, as inter-particle interactions become negligible.
+Finally,
+\[ \ln Z = \ln Z_0 - N \ln V + \ln Z_U = \ln Z_0 + \frac{1}{2} \frac{N^2}{V} I(\beta), \]
+which we can use to compute
+\[ p = \frac{1}{\beta} \frac{\partial \ln Z}{\partial V} = \frac{NkT}{V} = \frac{kT}{2} \frac{N^2}{V^2} I(\beta). \]
+But we still need to do that integral.
+Using spherical coordinates and breaking it into two pieces:
+\begin{align*}
+    I(\beta) &= 4\pi \int_{0}^{R_0} R^2 (e^{-\beta u} - 1) \,dR + 4\pi \int_{R_0}^{\infty} R^2 (e^{-\beta u} - 1) \,dR, \\
+    \intertext{where $R_0$ is characterized by a simplified, piecewise Lennard-Jones potential. Substituting its values for $u$ gives \vspace{-12pt}}
+    &= 4\pi \int_{0}^{R_0} R^2 (e^{-\beta \cdot \infty} - 1) \,dR + 4\pi \int_{R_0}^{\infty} R^2 \left( e^{\beta u_0 (R_0 / R)^{s}} - 1 \right) \,dR. \\
+    \intertext{We can evaluate this first integral, but still not the second one. But in the large-$T$, small-$\beta$ limit it becomes}
+    &= -\frac{4\pi}{3} R_0^3 + 4\pi \int_{R_0}^{\infty} R^2 \cdot \beta u_0 \left( \frac{R_0}{R} \right)^{s} dR \\
+    &= -\frac{4\pi}{3} R_0^3 + \frac{4\pi u_0}{kT} \frac{R_0^3}{s - 3},
+\end{align*}
+which we write compactly as $-2b' + 2a' \beta$.
+The pressure equation of state is therefore
+\[ \beta p = \frac{N}{V} + (b' - a' \beta) \frac{N^2}{V^2} \]
+or, alternatively,
+\[ \left( p + a' \frac{N^2}{V^2} \right) \left( \frac{V}{N} - b' \right) = kT, \]
+assuming $N / V \ll 1$.
+(Note that we already used this criterion earlier in taking $I(\beta) / V$ to be small.)
+This is called the Van der Waals equation of state!
+
+\section{The Debye Solid}
+Now we'll enter into a discussion about solids.
+Let's start by recording some information about the Einstein solid:
+\[ \overline E = 3N\hbar \omega_E \left( \frac{1}{2} + \frac{1}{e^{\beta \hbar \omega_E} - 1} \right), \qquad C_V = 3kN \left( \frac{T_E}{T} \right)^2 \frac{e^{T_E / T}}{(e^{T_E / T} - 1)^2}. \]
+We can see that the high-temperature limit agrees with the equipartition theorem, while the low-temperature limit exhibits some exponential behavior.
+
+So the Einstein model is a nice and simple model that gives us decent results, but we can get a much more accurate one by allowing our site frequencies to all be different.
+This leads us to the Debye model, which has energy
+\[ E = V_0 + \frac{1}{2} \sum_{k=1}^{3N} \left( \frac{\dot q_k^2}{m} + \omega_k^2 q_k^2 \right), \]
+where $V_0$ is a constant that might represent something like binding energy.
+The microstates are labeled by the $3N$ integers $n_k$, so the partition function is
+\begin{align*}
+    Z &= e^{-\beta V_0} \sum_{n_1, n_2, \ldots = 0}^{\infty} e^{-\beta \hbar \omega_1 (n_1 + 1 / 2)} e^{-\beta \hbar \omega_2 (n_2 + 1 / 2)} \cdots \\
+    &= e^{-\beta V_0} \left( e^{-(\beta \hbar \omega_1) / 2} \cdots e^{-(\beta \hbar \omega_{3N}) / 2} \right) \sum_{n_1 = 0}^{\infty} e^{-\beta \hbar \omega_1 n_1} \sum_{ n_2= 0}^{\infty} e^{-\beta \hbar \omega_2 n_2} \cdots. \\
+    \intertext{Absorbing all of the leading factors into an $e^{\beta N \eta}$ and recognizing the rest as geometric series, we get}
+    \ln Z &= \beta N \eta - \sum_{k=1}^{3N} \ln \left( 1 - e^{-\beta \hbar \omega_k} \right).
+\end{align*}
+The average energy is therefore
+\[ \overline E = -\frac{\partial \ln Z}{\partial \beta} = -N\eta + \sum_{k=1}^{3N} \frac{\hbar \omega_k e^{-\beta \hbar \omega_k}}{1 - e^{-\beta \hbar \omega_k}}. \]
+Now we'll shift our focus to the vibrational modes $\mbf{q} = \mbf{q}_0 \sin (\mbf{k} \cdot \mbf{r} - \omega t)$ within the solid.
+Let $c_s$ be the speed of sound in the material so that $\omega / k = c_s$.
+We'll arbitrarily impose Dirichlet boundary conditions, meaning $\mbf{q} = \mbf{0}$ at the boundaries of our side-$L$ cube, to make the problem more tractable.
+So
+\[ k_x = \frac{n_x \pi}{L}, \qquad k_y = \frac{n_y \pi}{L}, \qquad k_z = \frac{n_z \pi}{L}, \qquad n_x, n_y, n_z = 0, 1, 2, \ldots. \]
+It follows that
+\[ k = \sqrt{k_x^2 + k_y^2 + k_z^2} = \frac{\pi}{L} \sqrt{n_x^2 + n_y^2 + n_z^2} = \frac{\pi n}{L}. \]
+With this in mind, in the $3N \gg 1$ limit we say our frequencies are tightly packed (i.e., $\Delta \omega_k / \omega_k \ll 1$), and so our sum turns into an integral:
+\begin{align*}
+    \sum_{k}^{} \;&\longrightarrow\; \int d\omega \, \sigma(\omega). \\
+    \intertext{Our goal is to determine the density of modes $\sigma(\omega)$. We'll first write this expression for a shell in $n$-space,}
+    &= \frac{1}{8} \int 4\pi n^2 \,dn, \\
+    \intertext{and use $k = \pi n / L$ to move into $k$-space:}
+    &= \frac{V}{2\pi^2} \int k^2 dk. \\
+    \intertext{Finally, since $\omega / k = c_s$,}
+    &= \frac{V}{2\pi^2 c_s^3} \int \omega^2 d\omega.
+\end{align*}
+This integral appears to diverge as $\omega \to \infty$.
+But there is a maximum frequency $\omega_D$, called the Debye frequency, which corresponds to a wavelength equal to the separation between the particles in the lattice.
+Mathematically,
+\[ \int_{0}^{\omega_D} \sigma(\omega) \,d\omega = 3N, \]
+and evaluating this integral reveals that
+\[ \frac{\omega_D^3}{8\pi^2 c_s^3} = \frac{N}{V}. \]
+Now we can jump all the way back up to the partition function to compute $E$ and $C_V$.
+In the continuous limit we have
+\[ \ln Z = \beta N \eta - \int_{0}^{\omega_D} \sigma(\omega) \, d\omega \, \ln (1 - e^{-\beta \hbar \omega}), \]
+so the energy is
+\begin{align*}
+    \overline E = - \frac{\partial \ln Z}{\partial \beta} &= - N \eta + \int_{0}^{\omega_D} d\omega \, \sigma(\omega) \, \frac{\hbar \omega}{e^{\beta \hbar \omega} - 1} \\
+    &= -N\eta + \int_{0}^{\omega_D} \frac{\hbar V}{2\pi^2 c_s^3} \omega^3 d\omega \, \frac{1}{e^{\beta \hbar \omega} - 1}. \\
+    \intertext{We can't do this integral, but we can look at the high-$T$ limit to write}
+    &= -N\eta + \int_{0}^{\omega_D} \frac{\hbar V}{2\pi^2 c_s^3} \omega^3 d\omega \, \frac{1}{\beta \hbar \omega} \\
+    &= -N\eta + 3NkT,
+\end{align*}
+where we've integrated and substituted $\omega_D = c_s (6\pi^2 N / V)^{1 / 3}$.
+Aside from the $V_0$ term, this matches our result from the Einstein solid!
+
+Now let's compute the specific heat $c_V$ by jumping back to the $E$-integral before taking the high-$T$ limit.
+Differentiating with respect to $T$ at constant volume gives
+\begin{align*}
+    C_V &= \frac{\partial \overline E}{\partial T} = k \int_{0}^{\omega_D} \sigma(\omega) \, d\omega (\beta \hbar \omega)^2 \, \frac{e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2} \\
+    &= k \int_{0}^{\omega_D} \frac{3V}{2\pi^2 c_s^3} \, \omega^4 d\omega \frac{(\beta \hbar)^2 e^{\beta \hbar \omega}}{(e^{\beta \hbar \omega} - 1)^2}, \\
+    \intertext{and after the change of variables $y = \beta \hbar \omega$ we get}
+    &= \frac{3Vk}{2\pi^2 c_s^3} (\beta \hbar)^{-3} \int_0^{\beta \hbar \omega_D} \frac{e^{y}}{(e^{y} - 1)^2} \, y^4 dy.
+\end{align*}
+Now let's define the Debye temperature $T_D$ via the relation $\hbar \omega_D = kT_D$ and consider two regimes.
+\begin{itemize}[topsep=0pt]
+    \item If $T \gg T_D$ then $\beta \hbar \omega_D$ is small, meaning the integrand is small.
+    Thus
+    \[ C_V \simeq \frac{3Vk}{2\pi^2 c_s^3} (\beta \hbar)^{-3} \int_{0}^{\beta \hbar \omega_D} \frac{1}{y^2} y^{4} \,dy = 3Nk. \]
+    
+    \item If $T \ll T_D$ then $\beta \hbar \omega_D$ is large.
+    The asymptotic behavior of the integrand is $e^{-y}$, so adding the infinitely long tail to our integrand shouldn't change its value much:
+    \[ C_V \simeq \frac{3Vk}{2\pi^2 c_s^3} (\beta \hbar)^{-3} \int_{0}^{\infty} \frac{y^4 e^{y}}{(e^{y} - 1)^2} \,dy = \frac{2\pi^2}{5} Vk \frac{(kT)^3}{c_s^3 \hbar^3}, \]
+    where the value of the integral is just known but difficult to compute.
+\end{itemize}
+Note that we could go through the same line of reasoning to get the pressure (rather than energy) equation of state in the high- and low-temperature regimes.
+
+\section{Phase Transitions}
+In studying phase transitions it's convenient to use the Gibbs picture $G(T,p,N)$ because of its explicit dependence on $T$ and $p$.
+The chemical potential satisfies
+\[ \mu(T,p,N) = \left( \frac{\partial G}{\partial N} \right)_{T,p}, \]
+but the intensive $\mu$ cannot have any extensive $N$-dependence!
+(This wouldn't be an issue in, say, the $F$-picture since the dependence could look like $V / N$.)
+It follows that
+\[ G(T,p,N) = \mu(T,p) N, \]
+plus some arbitrary function $f(T,p)$ that must vanish because $G$ must vanish when $N=0$.
+
+A phase transition occurs at the critical temperature $T_c$.
+We choose our phases such that the following holds:
+\begin{itemize}[topsep=0pt]
+    \item Our material is in phase $a$ if $T < T_c$, and here we require $G_a < G_b$.
+    \item Our material is in phase $b$ if $T > T_c$, and here we require $G_a > G_b$.
+\end{itemize}
+Equilibrium at $T_c$ occurs when there is an equal exchange of phase-$a$ particles with phase-$b$ particles.
+In other words,
+\[ \frac{\mu_a(T_c, p_c)}{T_c} = \frac{\mu_b(T_c, p_c)}{T_c} \;\implies\; \mu_a(T_c, p_c) = \mu_b(T_c, p_c), \]
+meaning at the critical temperature we have
+\[ G = G_a + G_b \mu(T_c, p_c) (N_a + N_b). \]
+So as we transition, we shuffle particles between $N_a$ and $N_b$ at constant $T = T_c$ and $p = p_c$ until the system is done re-shuffling.
+Really, there is a continuum of these critical points $(T_c, p_c)$, for solutions to the equation
+\[ G_a(T,p) = G_b(T,p) \]
+plot a curve on a $p$-$T$ diagram (with $p$ on the vertical axis).
+This splits the diagram into two regions, each corresponding to a different phase.
+
+To determine the slope of the curve, note that $dG_a = dG_b$; combined with $dG = -S \,dT + V \,dp$ this gives
+\[ (V_a - V_b) dp = (S_a - S_b) dT \;\implies\; \frac{dp}{dT} = \frac{S_a - S_b}{V_a - V_b} = \frac{\Delta S}{\Delta V} = \frac{\Delta Q}{T_c \Delta V}. \]
+This $\Delta Q$ is the ``latent heat'' $L$ the system exchanges as it goes between phases.
+This relationship is called the Clausius-Clapeyron relation.
+
+Let's illustrate by plotting the $G$ against $p$ for a gas.
+If the gas is ideal this is easy---from its pressure equation of state,
+\[ \left( \frac{\partial G}{\partial p} \right)_{T,N} = V = \frac{NkT}{p} \;\implies\; G(p,T,N) = NkT \ln p + f(T,N), \]
+where $f$ is some smooth function.
+But doing this with the Van der Waals equation of state is much more cumbersome; instead, we take advantage of
+\begin{align*}
+    \left( \frac{dG}{dV} \right)_{T,N} &= -S \left( \frac{dT}{dV} \right)_{T,N} + V \left( \frac{dp}{dV} \right)_{T,N} + \mu \left( \frac{dN}{dV} \right)_{T,N} \\
+    &= 0 + V \left( \frac{dp}{dV} \right)_{T,N} + 0 \\
+    &= V \left( -\frac{NkT}{(V - Nb')^2} + a' \frac{2N^2}{V^3} \right).
+\end{align*}
+Integrating gives
+and integrating gives
+\[ G(T,V,N) = -NkT \ln (V - Nb') + \frac{NkT}{V - Nb'} - 2a' \frac{N^2}{V} + f(T,N). \]
+We can now plot $G$-$V$ immediately, but we really want $G$-$p$.
+But there's a problem: $p(V)$ is many-to-one, meaning $V(p)$ is multi-valued.
+This means $G(p)$ is multi-valued, too!
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{phase.png}
+\end{center}
+
+The self-intersection in the $G$-$p$ plot captures a phase-transition.
+The loop here is non-physical; really, the kink here represents a discontinuity in one of the derivatives of $G$, which is the hallmark of a phase transition.
+(Specifically, it is a first-order transition since the first derivative is discontinuous.)
+
+Look, now, at the $p$-$V$ plot.
+The ``loop'' behavior is captured in the region between the leftmost and rightmost instances of $p_c$; physically, rather than trace this plot exactly, our system actually travels along a horizontal line (at constant $p_c$) between these points.
+
+Finally, if we were to generate a many-to-one $G$-$V$ plot, we would see a bowl with two dips.
+The dip that's lower (and thus the one that the system falls into) depends on the system's temperature; the low-$V$ dip wins out at low $T$, while the high-$V$ dip wins at high $T$.
+These correspond to the liquid and gas phases, respectively.
+In ideal circumstances, the system is confined to one of the minima forever and no phase transition occurs, in which case we need to give the system a little ``kick'' to generate the transition.
+Supercooled water is a prime example of this.
+
+\section{The Ising Model}
+To get a better feel for the microscopic details of phase transitions we'll use the Ising model.
+Suppose we have a 1-dimensional chain of spins $s_i = \pm 1$ with tital energy
+\[ E = -\epsilon \sum_{i=1}^{L} s_i s_{i+1}. \]
+With the periodic boundary condition $s_{L+1} = s_1$, the partition function is
+\[ Z = \sum_{s_1 = \pm 1} \cdots \sum_{s_{L} = \pm 1} e^{\beta \epsilon s_1 s_2} \cdots e^{\beta \epsilon s_{L-1} s_L} e^{\beta \epsilon s_L s_1}. \]
+There's a clever trick here which exactly solves the system!
+We'll think of each of these exponential factors as an entry of a matrix with row and column indices $s_1$ and $s_2$, respectively:
+and $s_2$, respectively:
+\[ T = \begin{bmatrix} e^{\beta \epsilon (1)(1)} & e^{\beta \epsilon (1)(-1)} \\ e^{\beta \epsilon (-1)(1)} & e^{\beta \epsilon (-1)(-1)} \end{bmatrix} = \begin{bmatrix} e^{\beta \epsilon} & e^{-\beta \epsilon} \\ e^{-\beta \epsilon} & e^{\beta \epsilon} \end{bmatrix}. \]
+With this, the partition function turns into
+\begin{align*}
+    Z &= \sum_{s_1, \cdots, s_L = \pm 1} T_{s_1 s_2} T_{s_2 s_3} \cdots T_{s_{L-1} s_L} T_{s_L s_1}. \\
+    \intertext{We might recognize this as a product of $2 \times 2$ matrices---the inner indices ``fold in'' on themselves (as in $(AB)_{ij} = \sum_{k}^{} A_{ik} B_{kj}$), leaving only the outer $s_1, s_1$. Thus}
+    &= \sum_{s_1 = \pm 1} (T^L)_{s_1, s_1} = \on{tr}(T^L). \\
+    \intertext{But the trace of a matrix is basis-independent, so we can just diagonalize $T$ and exponentiate the result!}
+    &= \on{tr} \begin{bmatrix} 2 \cosh \beta \epsilon & 0 \\ 0 & 2 \sinh \beta \epsilon \end{bmatrix}^L \\
+    &= 2^L \left( \cosh^L \beta \epsilon + \sinh^L \beta \epsilon \right).
+\end{align*}
+More generally, let's now suppose we're working in a $d$-dimensional lattice in which each spin has $n$ nearest neighbors.
+The energy associated with each spin $s_i$ is
+\begin{align*}
+    E_i &= - \epsilon s_i \sum_{j=1}^{n} s_j, \\
+    \intertext{but to make things easier, let's just use the average spin $\bar s$:}
+    &= -\epsilon s_i n \bar s.
+\end{align*}
+In the spirit of the mean field approximation, we don't know what $\bar s$ is, but we'll proceed as if we did in hopes that we'll get a useful equation.
+The single-particle partition function is
+\[ \xi_i = e^{\beta \epsilon n \bar s} + e^{-\beta \epsilon n \bar s} = 2\cosh (\beta \epsilon n \bar s), \]
+and so we can write, by definition,
+\[ \bar s = \frac{1}{\xi_i} \left( e^{\beta \epsilon n \bar s} - e^{-\beta \epsilon n \bar s} \right) = \tanh (\beta \epsilon n \bar s). \]
+There are two cases to consider here in solving the equation.
+\[ \overline s = \begin{cases} 0 & \beta \epsilon n < 1, \\ 0, \pm 1 & \beta \epsilon n > 1, \end{cases} \]
+where the $\pm 1$ is approximate.
+The point is that there is a critical $\beta_c$ at which a phase transition occurs; it must satisfy $\beta_c \epsilon n = 1$, meaning
+\[ kT_c = \epsilon n. \]
+
+\section{Renormalization}
+Now we'll examine the Ising model through the lens of renormalization, otherwise known as coarse graining.
+The idea is that our system should exhibit the same basic properties regardless of the resolution at which we measure it (or, equivalently, the ``distance'' at which we observe it).
+
+We'll use the same partition function as before, written slightly differently:
+\[ Z = \sum_{\left\{ s_i \right\}} e^{\kappa \sum_{i}^{} s_i s_{i+1}}. \]
+To simulate how a faraway instrument would see the spin chain, we'll group our spins into triplets and keep only the spin interior to each, re-assigning $s_2 \to s_1'$, $s_5 \to s_2'$, and so on.
+(This is a crude simplification, but it'll work surprisingly well!)
+
+The interaction between each triplet is captured by the portion of the partition function including the product $e^{\kappa s_2 s_3} e^{\kappa s_3 s_4} e^{\kappa s_4 s_5}$.
+Defining $x = \tanh \kappa$, we can use the identity
+\[ e^{\kappa s_i s_{i+1}} = (1 + x s_i s_{i+1}) \cosh \kappa, \quad x = \tanh \kappa, \]
+true only for $s_i s_{i+1} = \pm 1$, to rewrite the product as
+\begin{align*}
+    e^{\kappa s_2 s_3} e^{\kappa s_3 s_4} e^{\kappa s_4 s_5} &= (1 + x s_2 s_3) (1 + x s_3 s_4) (1 + x s_4 s_5) \cosh^3 \kappa. \\
+    \intertext{Summing over $s_3, s_4 = \pm 1$ to simulate coarse graining gives}
+    &= \frac{4\cosh^3 \kappa}{\cosh \kappa'} (1 + x' s_1' s_2') \cosh \kappa',
+\end{align*}
+where $x' = x^3$ and $\kappa' = \tanh \kappa$.
+This looks a lot like the identity we just saw for $e^{\kappa s_i s_{i+1}}$!
+The partition function is therefore
+\[ Z = \ln \sum_{\{ s' \}} e^{\sum_{i} \kappa' s_i' s_{i+1}'} + \frac{N}{3} \ln \frac{4 \cosh^3 \kappa}{\cosh \kappa'}. \]
+Notice how the only thing that's changed in the first term of $\ln Z$ is the substitution $\kappa' \to \kappa$.
+This is an example of a theory that's said to be renormalizable, as only a finite number of parameters change as a function of length scale.
+
+As a final note, it turns out that we can take advantage of this renormalizability to determine the phase diagram!
+Suppose we iteratively move between length scales $\ell \to 3\ell = \ell'$.
+Because we've taken $x' = x^3 = \tanh \kappa$ and $\kappa' = \beta \epsilon'$, we have the following:
+\begin{itemize}[topsep=0pt]
+    \item If $T \to 0$ then $\kappa \to 0$, and so $x \to 1$.
+    \item If $T \to \infty$ then $\kappa \to 0$, and so $x \to 1$. 
+\end{itemize}
+Now, the phase of our material must be independent of the scale at which we're observing it.
+\begin{itemize}[topsep=0pt]
+    \item If we start anywhere in $0 \leq x < 1$ then as we move farther away, successively cubing $x$, we get $x \to 0$.
+    Thus for any $T > 0$ we're in the unordered-spins phase.
+
+    \item The only possible $x$ left is $x = 1$, which we know satisfies $x \to 1$ with successive cubing.
+    This is $T = 0$, the ordered-spins phase!
+\end{itemize}
+
+\end{document}

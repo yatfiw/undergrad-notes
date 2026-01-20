@@ -3,8 +3,365 @@
 
 \begin{document}
 
-\chapter{The First Chapter}
-\section{The First Section}
-The first text.
+\chapter{Fundamentals}
+\section{Postulates}
+Statistical mechanics is all about the study of complex systems.
+There's a couple of ways in which a system may be considered complex: we may have
+\begin{itemize}[topsep=0pt]
+    \item many particles with weak interactions between them, or
+    \item a handful of particles with strong interactions between them.
+\end{itemize}
+We will focus on this first category here.
+As an example, consider a collection of $N \sim 10^{23}$ spin-1/2 particles.
+\begin{itemize}[topsep=0pt]
+    \item A microstate of this system is defined as one of its particular configurations.
+    We may describe it by a sequence $(++-+ \, \cdots \, -+)$.
+    The set of all microstates is called an ensemble.
+
+    \item A macrostate of this system is determined by whatever macroparameters we decide to use to describe the system's state.
+    For example, if we have four spin-up particles we might write $n_+ = 4$ and $n_- = N - n_+$, giving the macrostate $(N, n_+)$.
+    Note that several microstates may correspond to the same macrostate.
+\end{itemize}
+We are now in a position to state and understand the two postulates undergirding statistical mechanics.
+The first one should immediately feel pretty reasonable.
+\begin{enumerate}[topsep=0pt]
+    \item Ergodicity Hypothesis.
+    For any complex isolated system, there exists an ``equilibrium'' state where all macroscopic measurements (i.e., all macroparameters) are time-independent and equal to statistical averages.
+    These averages can be computed by assuming equal probability for every single microstate.
+\end{enumerate}
+This hypothesis has no proof, but it can be motivated by two theorems.
+The Poincaré recurrence theorem states that a complex system will always come arbitrarily close to any given point in phase space, given enough time.
+An isolated system therefore evolves ``ergodcially'' irrespective of initial conditions; that is, it typically evolves through all of its microstates, visiting each with equal probability.
+It does this fast enough that any macroscopic measurement will amount to a time average---known to exist by the ergodic theorem---over the system's trajectory in microstate space, and this average is equivalent to an average over the ensemble of microstates.
+The idea of ergodicity brings us to the second postulate!
+\begin{itemize}[topsep=0pt]
+    \item[2.] Relaxation Hypothesis.
+    A complex system is said to be ergotic if it is always driven to the equilibrium state for any initial condition.
+    The timescale of the ``relaxation'' is determined by the microscopic details of the system.
+\end{itemize}
+We will focus primarily on systems that are already, or at least very close to, equilibrium.
+
+\begin{example}[]
+    Suppose our system of spin-1/2 particles is in equilibrium.
+    We have the total multiplicity of microstates $\Omega_N = 2^{N}$, so the probability associated with each microstate is $P_r = 1 / 2^{N}$.
+    The probability distribution $P(N, n_+)$ is defined by
+    \[ P(N, n_+) = \Omega(N, n_+) \, P_r, \]
+    where $\Omega(N, n_+)$ is the multiplicity of the $(N, n_+)$ macrostate.
+    We can see that $\Omega(N, n_+) = \binom{N}{n_+}$, and we can check that this choice of $P(N, n_+)$ is properly normalized using a clever application of the binomial theorem.
+\end{example}
+
+\section{Entropy}
+If we were to directly compute $\overline{n_+}$ for the system presented in the previous example, we would need the sum
+\[ \overline{n_+} = \sum_{n_+ = 0}^{N} n_+ P(N, n_+) = \sum_{n_+ = 0}^{N} n_+ \frac{1}{2^N} \binom{N}{n_+}. \]
+We'll think of $P(N, n_+)$ as a function only of $n_+$ and say it is maximized at some $n_+ = n_0$.
+We could estimate $n_0$ by computing the first few terms of the Taylor series of $P$, but there's a couple of problems.
+\begin{itemize}[topsep=0pt]
+    \item We'll need to take the derivative of a factorial.
+    We can solve this problem pretty easily using Stirling's approximation,
+    \[ \ln M! \simeq M \ln M - M + \frac{1}{2} \ln (2\pi M) + \cdots. \]
+    This is an example of an asymptotic expansion; we will generally use only the first two terms, though the third is sometimes useful.
+    
+    \item Regardless, the Taylor expansion of our $\Omega$ would not converge.
+    We will use logarithms to tame this divergent behavior; in particular, we define the entropy
+    \[ S = k \ln \Omega, \]
+    where the Boltzmann constant $k = 1.38 \times 10^{-23} \textrm{ J/K}$ is just there for historical unit conversion reasons.
+    We can use this to write
+    \[ P(N, n_+) = P_r e^{S / k}. \]
+\end{itemize}
+In our system $S$ has a maximum at $n_+ = n_0$, so the second-order Taylor expansion of $S$ is
+\[ S(N, n_+) \simeq S(N, n_0) - \frac{1}{2!} \left| \frac{\partial^2 S}{\partial n_+^2} \right|_{n_+ = n_0} \!\!\! (n_+ - n_0)^2; \]
+we truncate after the quadratic term since it's the first ``interesting'' one.
+Substituting this into $P(N, n_+)$ gives
+\[ P(N, n_+) = P_r e^{S(N, n_0) / k} \exp \left( -\frac{1}{2k} \left| \frac{\partial^2 S}{\partial n_+^2} \right|_{n_0} (n_+ - n_0)^2 \right). \]
+We recognize this as a (normalized) Gaussian distribution centered at $n_0$!
+So we immediately get $\overline{n_+} = n_0$, and we can read off the standard deviation $\overline{\Delta n_+^2} = k / |\partial^2 S / \partial n_+^2|_{n_0}$.
+
+Now we must determine $n_0$ and $|\partial^2 S / \partial n_+^2|_{n_0}$.
+We want to maximize $S$, so we apply Stirling's approximation to enable differentiation:
+\[ S(N, n_+) = k \ln \binom{N}{n_+} \;\implies\; \frac{\partial S}{\partial n_+} = k \ln \frac{N - n_+}{n_+}, \]
+meaning the maximum occurs at $\overline{n_+} = n_0 = N / 2$.
+Evaluating the second derivative at this point yields $|\partial^2 S / \partial n_+^2|_{n_0} = N / 4$, which determines the standard deviation.
+Finally, to determine whether the approximations we've made here are physical, we look at the dimensionless ratio
+\[ \varepsilon = \frac{( \overline{\Delta n_+^2} )^{1 / 2}}{\overline{n_+}} \]
+and observe that $\varepsilon = 1 / \sqrt{N}$, which is tiny for $N \sim 10^{23}$.
+Our Gaussian is therefore highly peaked (i.e., very skinny), and so it has very good statistics to describe the macroparameter $\overline{n_+}$.
+
+This method is great, but it's pretty math-heavy.
+Alternatively, we can recognize that the sums defining the moments $\overline{n_+}, \overline{n_+^2}, \overline{n_+^3}, \ldots$ are conducive to forcing binomial terms using derivatives.
+For example, with $p = 1 / 2$ and $p = 1-q$ we can write
+\[ \overline{n_+} = \sum_{n_+ = 0}^{N} n_+ p^{n_+} q^{N-n_+} \binom{N}{n_+} = p \frac{\partial}{\partial p} \sum_{n_+}^{N} p^{n_+} q^{N - n_+} \binom{N}{n_+} = p \frac{\partial}{\partial p} (p + q)^{N} = Np; \]
+doing the same for the 2nd moment by pulling out two instances of $p(\partial / \partial p)$ gives $\overline{n_+^2} = Np - Np^2 + N^2 p^2$.
+We use $\overline{\Delta n_+^2} = \overline{n_+^2} - \overline{n_+}^2 = Np(1-p)$ to get the standard deviation we desire.
+(Note that these relationships hold for any binomial distribution!)
+
+To connect this back to the Gaussian in the large-$N$ limit we can make use of the central limit theorem: given $N$ independently and identically distributed random numbers with finite standard deviation, the sum of these numbers must be normally distributed in the $N \to \infty$ limit.
+In this case the statistics of our distribution are packaged entirely within the first two moments via the function
+\[ P(N, n_+) \;\to\; \frac{1}{\sqrt{2\pi \overline{\Delta n_+^2}}} \exp \left( - \frac{(n_+ - \overline{n_+})^2}{2 \overline{\Delta n_+^2}} \right). \]
+We can get higher moments simply by integrating $\overline{n_+^n} = \int n_+^{n} P(n_+) dn_+$.
+
+One other distribution that is sometimes useful is the Poisson distribution, which can be thought of as the large-$N$, small-$p$ limit of the binomial distribution.
+In terms of these parameters it looks like
+\[ P(N,n) = \frac{(Np)^n}{n!} e^{-Np}. \]
+It has mean $Np$ and standard deviation $Np$.
+
+\section{Temperature}
+Consider an Einstein solid, a simple (if idealized) model for the basic behavior of most solids.
+Rather than attaching the atoms in a lattice formation, we say that each atom is allowed to move independently in a harmonic oscillator with characteristic frequency $\omega$.
+If $n_i$ indexes the energy levels of the $i$th atom, then we know from quantum mechanics that the solid has an energy
+\[ E = \sum_{i=1}^{N} E_i = \hbar \omega \left( n + \frac{N}{2} \right), \qquad n = \sum_{i=1}^{N} n_i. \]
+If this solid is isolated then $E$, and therefore $n$, is constant.
+A macrostate of this system can thus be described by either $(N,E)$ or $(N,n)$.
+The multiplicity of the microstates $\left\{ n_1, \ldots, n_N \right\}$ can be counted using multisets:
+\[ \Omega(N,n) = \left( \! \binom{N}{n} \! \right) = \binom{n+N-1}{n}. \]
+Assuming $N,n \gg 1$, an application of Stirling's approximation gives the entropy, to leading order,
+\begin{align*}
+    S(N,n) &= k \ln \Omega(N,n) \\
+    &\simeq k \big[ (N+n) \ln (N+n) - n \ln n - N \ln N \big]. \\
+    \intertext{We will work in the regime $n \gg N$. We'll rewrite this expression in a convenient way and expand the second term to leading order: \vspace{-12pt}}
+    &= k \left[ N \ln \frac{n}{N} + (N+n) \ln \left( 1 + \frac{N}{n} \right) \right]. \\
+    &\simeq k \left[ N \ln \frac{n}{N} + (N+n) \cdot \frac{N}{n} \right] \\
+    &\simeq kN \left[ \ln \frac{n}{N} + 1 \right]. \\
+    \intertext{Finally, in this regime we can approximate $E = \hbar \omega(n + N / 2) \simeq \hbar \omega n$; substituting for $n$ gives}
+    S(N, E) &= kN \left( \ln \frac{E}{\hbar \omega N} + 1 \right) = kN \ln E + kC
+\end{align*}
+for the appropriate constant $C$.
+This relationship between $S$, $N$, and $E$ is what we call the ``fundamental relation'' for our system; we will see that all information about the system's (equilibrium) statistics are encoded in this relationship.
+Notably, we can use it with $S = k \ln \Omega$ to write the multiplicity
+\[ \Omega(N,E) = e^{S / k} \simeq C E^{N}. \]
+
+\subsection*{The Microcanonical Ensemble}
+Now consider two Einstein solids, each with $N_a, N_b$ atoms and energies $E_a, E_b$ indexed by $n_a, n_b$.
+The solids are allowed to exchange energy with one another, but they are isolated from the greater universe meaning $E = E_a + E_b$ is constant.
+We'd like to determine $\overline{E_a}$ and $\overline{\Delta E_a^2}$ in equilibrium.
+
+From the definition of $P(E_a)$ we have
+\[ \overline{E_a} = \sum_{E_a}^{} \frac{1}{\Omega_\textrm{tot}} \Omega(N, N_a, E, E_a) E_a = \sum_{E_a}^{} \frac{1}{\Omega_\textrm{tot}} e^{S(N, N_a, E, E_a) / k} E_a. \]
+Like we saw previously, we could write down an expression for $S$ and Taylor expand about the point $E_a = E_0$ at which $S(E, E_a)$ is maximized.
+We'd then exploit the fact that the surrounding data dominate the probability distribution, keeping in mind that $\partial S / \partial E_a |_{E_0} = 0$ and $\partial^2 S / \partial E_a^2 |_{E_0} < 0$.
+(These hold for any statistical mechanical system at equilibrium.)
+
+We will take a different route here.
+Noting that $\Omega(N, N_a, E, E_a) = \Omega_a(N_a, E_a) \Omega_b(N - N_a, \, E - E_a)$ we can see that $S = S_a + S_b$, meaning at equilibrium we have
+\[ \frac{\partial S_a(E_a)}{\partial E_a} \Big|_{E_0} + \frac{\partial S_b(E - E_a)}{\partial E_a} \Big|_{E_0} = 0 \;\implies\; \frac{\partial S_a}{\partial E_a} \Big|_{E_a = E_b} = \frac{\partial S_b}{\partial E_b} \Big|_{E_a = E_b}, \]
+where we've employed the change of variables $E_b = E - E_a$.
+This motivates the definition of the $i$th system's ``temperature'' $T_i$, provided by the ``equation of state''
+\[ \frac{\partial S_i}{\partial E_i} = \frac{1}{T_i}. \]
+The previous equilibrium condition therefore becomes $T_a = T_b$.
+We can substitute the fundamental relation $S(N,E)$ from before to write down the equations of state for our Einstein solids:
+\[ kT_i = \frac{E_i}{N_i} \;\implies\; \frac{E_a}{N_a} = \frac{E_b}{N_b}. \]
+Solving for $E_a = E_0$ gives $E_0 = [N_a / (N_a + N_b)] E$, as we might expect.
+
+Finally, going back to the Taylor expansion
+\[ S(E, E_a) \simeq S(E, E_0) - \frac{1}{2!} \left| \frac{\partial^2 S}{\partial E_a^2} \right|_{E_a = E_0} \!\!\!(E_a - E_0)^2, \]
+we can read off the statistics
+\[ \overline{E_a} = E_0 = \frac{N_a}{N_a + N_b} E, \qquad \overline{\Delta E_a^2} = \frac{k}{|\partial^2 S / \partial E_a^2|_{E_0}}. \]
+Notice that the width of the Gaussian $\overline{\Delta E_a^2} / \overline{E_a} \sim 10^{-23}$, so the Gaussian is sufficiently skinny!
+We'll make a few other notes.
+\begin{itemize}[topsep=0pt]
+    \item For any composite system we have $S = \sum_{i}^{} S_i$ and $E = \sum_{i}^{} E$.
+    Macroparameters with this property are called extensive.
+    Temperature $T$, on the other hand, is defined as a ratio of two extensive parameters and is therefore independent of the system's size; we call such a macroparameter intensive.
+
+    \item The definition $1 / T_i = \partial S_i / \partial E_i$ is applicable only at equilibrium!
+    But since most of this course is centered around equilibrium, in the future we'll start dropping the ``average'' signifiers to keep things looking clean.
+    We'll also start dropping the subscripts for relationships that are true in general.
+
+    \item The equation of state $kT = E / N$ isn't true for all systems, but $kT$ will remain a good proxy for the average energy of a particle in a system.
+    We also have $E \simeq \hbar \omega n$, meaning $N / n = \hbar \omega / kT$; since we've assumed $n \gg N$ we have $\hbar \omega \ll kT$, meaning we're justified in working in the classical regime.
+
+    \item Using the chain rule and fundamental relation with $S(E_a) = S_a(E_a) + S_b(E - E_a)$, we get
+    \begin{align*}
+        dS &= \frac{kN_a}{E_a} \, dE_a + \frac{kN_b}{E - E_a} \,dE - \frac{kN_b}{E - E_a} \, dE_a.
+    \end{align*}
+    If we evaluate at equilibrium (i.e., $dS = 0$ and $E_a = E_0$) we get $dE / dE_a = 0$.
+    There's an argument to be made that this represents a minimum of $E(E_a)$, giving an equivalent condition to the entropy maximization $\partial S / \partial E_a = 0$.
+\end{itemize}
+
+\subsection*{The Canonical Ensemble}
+Now consider a system $a$ that is in contact with a much larger system $b$.
+We will think of $a$ as being the system we're trying to analyze, and of $b$ as its external environment.
+We once again seek $\overline{E_a}$.
+
+We can immediately write the probability of $a$ being in one of its microstates:
+\[ P_r^{(a)} = P_r \Omega_b(E - E_a), \]
+where $P_r$ is the probability associated with a microstate in our larger $a,b$ system.
+Now,
+\begin{align*}
+    \ln P_r^{(a)} &= \ln P_r + \ln \Omega_b(E - E_a). \\
+    \intertext{Using $E_b \gg E_a$, we'll Taylor expand the last term about $E_a = 0$:}
+    &\simeq \ln P_r + \frac{\partial \ln \Omega_b(E - E_a)}{\partial E_a} \, E_a + \cdots \\
+    &= \ln P_r - \frac{\partial \ln \Omega_b}{\partial E_b} \, E_a + \cdots. \\
+    \intertext{Inserting some $k$'s into convenient places, we can write this in terms of the entropy, and therefore in terms of the temperature: \vspace{-12pt}}
+    &= \ln P_r - \frac{1}{kT} E_a + \cdots, \\
+    \intertext{where $T$ is the common temperature of $a, b$. Exponentiating both sides:}
+    P_r^{(a)} &\propto e^{-E_a / kT} = e^{-\beta E_a},
+\end{align*}
+where we've defined the Boltzmann factor $\beta = 1 / kT$.
+The average is thus summed over all microstates
+\[ \overline{E_a} = \frac{\sum_{r}^{} E_a e^{-\beta E_a}}{\sum_{r}^{} e^{-\beta E_a}} \;\implies\; P(E_a) = \frac{\Omega_a(E_a) e^{-\beta E_a}}{\sum_{E_a}^{} \Omega_a(E_a) e^{-\beta E_a}}. \]
+We call $b$ an ``energy reservoir'', as it serves to bring $a$ to its own temperature without having much effect on itself.
+We therefore characterize $b$ using a temperature $T$, and $a$ moves toward that temperature.
+
+It will be useful to define the ``partition function'' for our system
+\[ Z = \sum_{r}^{} e^{-\beta E_a}. \]
+Using this we write, using the derivative trick,
+\[ \overline{E_a} = \frac{\sum_{r}^{} E_a e^{-\beta E_a}}{Z} = \frac{-\frac{\partial}{\partial \beta} \sum_{r}^{} e^{-\beta E_a}}{Z} = -\frac{1}{Z} \frac{\partial Z}{\partial \beta} = -\frac{\partial \ln Z}{\partial \beta}. \]
+This gives us a much more streamlined process for computing average values!
+The partition function for an (isolated) Einstein solid is
+\[ Z = \sum_{n_1, n_2, \ldots}^{\infty} e^{-\beta (n_1 + n_2 + \cdots + N / 2) \hbar \omega} = e^{-\beta \hbar \omega N / 2} \left( \sum_{n_1 = 0}^{\infty} (e^{-\beta \hbar \omega})^{n_1} \right)^{N} = \frac{e^{-\beta \hbar \omega N / 2}}{1 - e^{-\beta \hbar \omega}}. \]
+We can use this to compute the average energy
+\[ E = -\frac{\partial}{\partial \beta} \ln Z = \frac{N\hbar \omega}{2} \coth \frac{\beta \hbar \omega}{2}. \]
+Notice that here we've dropped the constraint of fixed $n$ at the expense of adding a parameter $\beta = 1 / kT$.
+But there is no reservoir here, meaning this $\beta$ is entirely fictitious!
+This canonical ensemble, then, was just a mathematical trick to avoid doing combinatorics.
+In problems like these the energy $E$ will be given and will be used to define $\beta$.
+
+\section{Pressure}
+Now consider a square box of volume $V$ filled with $N$ weakly-interacting indistinguishable particles (this is our model for an ideal gas).
+From quantum mechanics we know that the energy of the $i$th particle is indexed by $n_x^i, n_y^i, n_z^i$, and so the system energy is fixed at
+\[ E = \sum_{i=1}^{N} E_i = \frac{\hbar^2 \pi^2}{2mL^2} \sum_{i=1}^{N} \left( (n_x^i)^2 + (n_y^i)^2 + (n_z^i)^2 \right) = \frac{\hbar^2\pi^2}{2mL^2} n^2. \]
+Thus our microstates are described by a set of $3N$ positive integers.
+Now we seek the multiplicity
+\[ \Omega(E) = \!\!\! \sum_{\substack{n_x, n_y, n_z > 0 \\ n_x^2 + n_y^2 + n_z^2 = n^2}}^{} \!\!\! 1. \]
+This problem is equivalent to counting the number of (integer) lattice points on the positive sector of an (infinitely thin) sphere of radius $n$.
+To make things more physically realistic we'll allow for some error $\Delta n$ in the radius to account for uncertainty in the energy,
+\[ \Delta E = \frac{\partial E}{\partial n} \Delta n = \frac{\hbar^2 \pi^2}{mL^2} n \, \Delta n. \]
+Our multiplicity becomes $\Omega(E) = \rho(E) \Delta E$.
+Such a density of states $\rho$ is defined as long as our states are very close together relative to $E$---specifically, we need $(\partial E / \partial n) / E \ll 1$, meaning $n \gg 1$.
+All we need to do now is determine the volume of our shell in $n$-space, and this will be our multiplicity!
+
+Let $V_D(R)$ denote the volume of a $3N$-hypersphere with radius $R$.
+Then
+\begin{align*}
+    \Omega(N,E) &= \frac{1}{2^{3N}} \big( V_{3N} (n + \Delta n) - V_{3N} (n) \big) \qquad\qquad V_D(R) = \frac{\pi^{D / 2} R^{D}}{\Gamma(D / 2 + 1)} \\
+    &= \frac{\pi^{3N / 2}}{2^{3N}} \frac{n^{3N}}{\Gamma(3N / 2 + 1)} \left( (1 + \Delta n / n)^{3N} - 1 \right), \\
+    \intertext{and using a binomial expansion gives}
+    &\simeq \frac{\pi^{3N / 2} n^{3N - 1} \cdot 3N}{2^{3N} \Gamma(3N / 2 + 1)} \Delta n.
+\end{align*}
+Notice that, if $N \gg 1$, this is an expression of the form $f(N) \, n^{3N} \Delta n$.
+Now we write this in terms of $\Delta E$:
+\begin{align*}
+    \Omega(N,E) &= f(N) \, \left( \frac{8mL^2 E}{h^2} \right)^{(3N - 1) / 2} \cdot \frac{4mL^2 \Delta E}{h^2} \\
+    &:\simeq \mathcal G(N) L^{3N} E^{3N / 2} V^{N}.
+\end{align*}
+We can pick out the density of states $\rho(E) = \mathcal G(N) E^{3N / 2} V^{N}$.
+More importantly, the fundamental relation is
+\[ S(N,E) = k \ln \Omega(N, E) = \frac{3Nk}{2} \ln E + Nk \ln V + k \ln \mathcal G(N). \]
+Notice that we actually have three independent extensive macroparameters in our system, so we should really write the entropy as $S(N,E,V)$.
+In the future we'll have many more macroparameters floating around, so looking at the dependencies in the fundamental relation will be a useful source for a clear-cut set of independent macroparameters.
+
+\subsection*{The Microcanonical Ensemble}
+If we put two ideal gases $a,b$ together and allow them to exchange energy, we could derive the temperature equation of state $E = 3NkT / 2$ and use the equilibrium condition $T_a = T_b$ to get $\overline{E_a} = (N_a / N) E$.
+
+Instead, suppose our two ideal gases are separated by a thermally insulated piston which is free to move back and forth.
+The macroparameters $E_a, E_b, N_a, N_b$ are all fixed; the volumes $V_a, V_b$, however, are not (though $V = V_a + V_b$ is).
+We seek $V_a$ at equilibrium.
+
+We can re-trace the exact same steps we took when we allowed energy exchange, only now we're allowing volume exchange.
+So we simply replace each instance of $E$ with a $V$!
+Going through the motions would bring us to the equilibrium condition $\partial S_a / \partial V_a = \partial S_b / \partial V_b$; we therefore define a new intensive macroparameter $p_i$ called pressure via the relation
+\[ \frac{p_i}{T_i} = \frac{\partial S_a}{\partial V_a}. \]
+If we look back at the fundamental relation $S = 3Nk \ln E + Nk \ln V + \ln \mathcal G(N)$, we can use this definition to write down the pressure equation of state:
+\[ \frac{p_i}{T_i} = \frac{N_i k}{V_i} \;\implies\; p_i V_i = N_i k T_i. \]
+The equilibrium volume is found by writing $p_a / T_a = p_b / T_b$ and substituting the relevant equations of state.
+We could check that $\overline{\Delta V_a^2}^{1 / 2} / \overline{V_a} \ll 1$, meaning this is a highly peaked Gaussian and our statistics are good!
+
+\subsection*{The Canonical Ensemble}
+Suppose we once again allow energy exchange, this time with an energy reservoir with fixed $T$.
+The microstates are defined by the $3N$ indices $(n_x^i, n_y^i, n_z^i)$, so the partition function is
+\begin{align*}
+    Z &= \frac{1}{N!} \sum_{n_x^i, n_y^i, n_z^i = 0}^{\infty} \!\!\! \exp \left( -\beta \frac{h^2}{8mL^2} \sum_{i=1}^{N} \left( (n_x^i)^2 + (n_y^i)^2 + (n_z^i)^2 \right) \right) \\
+    &= \frac{1}{N!} \left( \sum_{n_x, n_y, n_z = 0}^{\infty} \!\!\! \exp \left( -\beta \frac{h^2}{8mL^2} \left( n_x^2 + n_y^2 + n_z^2 \right) \right) \right)^N.
+\end{align*}
+We define the parenthetical summand as the single-particle partition function $\xi$, so we can write $Z = \xi^{N} / N!$.
+Because $(\partial E / \partial n) / E \ll 1$, the states are very dense and so this $\xi$ can be expressed as
+\begin{align*}
+    \xi &= \int_{0}^{\infty} dn_x dn_y dn_z \exp \left( -\frac{\beta h^2}{8mL^2} (n_x^2 + n_y^2 + n_z^2) \right) \\
+    &= \left( \int_{0}^{\infty} dn \, \exp \left( -\frac{\beta h^2}{8mL^2} n^2 \right) \right)^3 = \frac{1}{2^3} \left( \frac{8\pi mL^2}{\beta h^2} \right)^{3 / 2}.
+\end{align*}
+The partition function is therefore
+\[ Z = \frac{1}{N!} \frac{1}{2^{3N}} \left( \frac{8m\pi L^2}{\beta h^2} \right)^{3N / 2}. \]
+All this works, but if we're going to move into the classical limit anyway, starting with quantum mechanics is a bit overkill.
+The classical approach is to describe our microstates using positions and momenta in three dimensions, giving a $6N$-dimensional phase space.
+Thus
+\begin{align*}
+    \xi &= \frac{1}{h^3} \int d^3 r d^3 p \, e^{-\beta (p^2 / 2m)} \\
+    &= \frac{V}{h^3} \left( \int dp \, e^{-\beta p^2 / 2m} \right) = \frac{V}{h^3} \left( \frac{2\pi m}{\beta} \right)^{3 / 2},
+\end{align*}
+where the $\frac{1}{h^3}$ out front is a fudge factor to make the units work out.
+This is equivalent to the $\xi$ we found from quantum mechanics.
+Either way, we can use $Z$ to get the equation of state $E = (3N / 2) kT$, as expected.
+Note that we could similarly use $Z$ to find $\overline{E^2}$ and $\overline{\Delta E}^2$:
+\[ \overline{E^2} = \frac{1}{Z} \frac{\partial^2 Z}{\partial \beta^2}, \qquad \overline{\Delta E}^2 = \frac{\partial^2 \ln Z}{\partial \beta^2}. \]
+Now, for pressure we'll start by manipulating the definition:
+\[ p = \frac{(\partial S / \partial V)_{E,N}}{(\partial S / \partial E)_{N,V}} = - \left( \frac{\partial E}{\partial V} \right)_{N,S}, \]
+where we've begun explicitly stating the macroparameters we're holding constant.
+(We'll justify what we did here later.)
+We also have
+\[ \left( \frac{\partial E}{\partial V} \right)_{N,S} = \sum_{r}^{} \frac{\partial E}{\partial V} \frac{e^{-\beta E_r}}{Z} = -\frac{1}{Z} \frac{1}{\beta} \frac{\partial Z}{\partial V}, \]
+and so we can write
+\[ p = \frac{1}{\beta} \frac{\partial \ln Z}{\partial V}. \]
+For an ideal gas, $p = N / \beta V$.
+
+We're seeing that we can get the same information from $Z(N,T,V)$ nand $S(N,E,V)$, so there must be some relationship between the two.
+First, we have the differential
+\begin{align*}
+    d (\ln Z) &= \left( \frac{\partial \ln Z}{\partial N} \right)_{\beta,V} \!\!\! dN + \left( \frac{\partial \ln Z}{\partial \beta} \right)_{N,V} \!\!\! d\beta + \left( \frac{\partial \ln Z}{\partial V} \right)_{N,\beta} \!\!\! dV. \\
+    \intertext{If we hold the number $N$ of particles constant this becomes $\beta p \, dV - E \,d\beta$, and so}
+    d (\ln Z + \beta E) &= \beta p \,dV + \beta \,dE \\
+    &= -\beta \left( \frac{\partial E}{\partial V} \right)_{S,N} \!\!\! dV + \beta \left( \frac{\partial E}{\partial S} \right)_{N,V} \!\!\! dS + \beta \left( \frac{\partial E}{\partial V} \right)_{N,S} \!\!\! dV \\
+    &= \frac{1}{kT} \left( \frac{\partial E}{\partial S} \right)_{N,V} \!\!\! dS. \\
+    \intertext{The partial cancels with the $T$, leaving}
+    d(k \ln Z + E / T) &= dS.
+\end{align*}
+Up to a constant, then, we have
+\[ F = E - TS, \]
+where we've defined the Helmholtz free energy $F = -kT \ln Z$.
+
+Finally, let's once again consider a system in which we allow the exchange of volume (rather than energy) with a reservoir.
+Just like we did with the microcanonical ensemble, we can map this setup onto the energy-exchange scenario and arrive at the same results!
+In particular, we'd arrive at a new partition function
+\[ Z'(N,E,p) = \sum_{r}^{} e^{-\alpha V_r}, \qquad \alpha = \beta p. \]
+The quantity $H = -kT \ln Z'$ turns out to be the system's enthalpy.
+
+\section{Chemical Potential}
+Now let's consider two ideal gases $a,b$ that are, somehow, allowed to exchange particles but not volume or energy.
+(We'll address a looser condition later on.)
+Using the multiplicity found earlier, the entropy is
+\[ S(N,E,V) = \frac{3Nk}{2} \ln E + Nk \ln V - 3Nk \ln h + \frac{3Nk}{2} \ln \frac{2}{3N} + \frac{3Nk}{2} \ln (2\pi^{2 / 3} m) + k \ln \Delta E. \]
+
+\subsection*{The Microcanonical Ensemble}
+Once again going through the same steps as before (taking a Taylor expansion of $S$, etc.), we arrive at the equilibrium condition $\partial S_a / \partial N_a = \partial S_b / \partial N_b$.
+This leads us to yet another intensive macroparameter $\mu_i$ called the chemical potential, defined via
+\[ -\frac{\mu_i}{T_i} = \frac{\partial S_i}{\partial N_i}. \]
+The equation of state corresponding to $\mu$ is ugly, but we can still use the equilibrium condition---setting $\partial S_a / \partial N_a = \partial S_b / \partial N_b$ and doing some algebra gives
+\[ N_a^{-1} E_a V_a^{2 / 3} = (N - N_a)^{-1} E_b V_b^{2 / 3}. \]
+The equilibrium value is therefore
+\[ N_a = N_0 = \frac{N}{1 + (E_b / E_a)(V_b / V_a)^{3 / 2}}, \]
+when reduces to $N_0 = N / 2$ if $E_a = E_b$ and $V_a = V_b$, as we'd expect.
+
+\subsection*{The Canonical Ensemble}
+To see how we can compute $\mu$ from $Z$, we first write by definition
+\begin{align*}
+    \mu &= -\frac{(\partial S / \partial N)_{V,E}}{(\partial S / \partial E)_{N,V}} = \left( \frac{\partial E}{\partial N} \right)_{S,V}, \\
+    \intertext{once again applying a fact about derivatives that we'll justify later. Now,}
+    &= \sum_{r}^{} \frac{\partial E}{\partial N} \frac{e^{-\beta E_r}}{Z} = -\frac{1}{\beta} \frac{\partial \ln Z}{\partial N}.
+\end{align*}
+Using the ideal gas partition function from earlier, we get
+\[ \mu = -kT \ln \left( \frac{(2\pi m)^{3 / 2}}{Nh^3} V(kT)^{3 / 2} \right). \]
+Finally, let's consider a system in which we allow exchange of both energy and particle number.
+We have
+\[ P_r^{(a)} = \frac{1}{\Omega_\textrm{tot}} \Omega_b(E - E_a, \, N - N_a). \]
+We'll just repeat what we've done before with energy and volume exchange!
+We'll expand around $E_a, N_a = 0$ (since both are much smaller than $E_b, N_b$), and we compute
+\begin{align*}
+    \ln P_r^{(a)} &= \ln \Omega_b (E - E_a, \, N - N_a) - \ln \Omega_\textrm{tot} \\
+    &\simeq \ln \Omega_b(E,N) - \frac{\partial \ln \Omega_b(E,N)}{\partial E_b} E_a - \frac{\partial \ln \Omega_b(E,N)}{\partial N_b} N_a - \ln \Omega_\textrm{tot} \\
+    &= \ln \Omega_b(E,N) - \frac{1}{kT} E_a + \frac{\mu}{kT} N_a - \ln \Omega_\textrm{tot}.
+\end{align*}
+So we're left with
+\[ P_r^{(a)} = \frac{e^{-\beta E_a + \beta \mu N_a}}{\sum_{r}^{} e^{-\beta E_r + \beta \mu N_r}}, \]
+leading us to define the ``grand partition function''
+\[ \mathcal Z = \sum_{r}^{} e^{-\beta E_r + \beta \mu N_r}. \]
 
 \end{document}
