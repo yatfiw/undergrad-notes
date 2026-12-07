@@ -1,6 +1,6 @@
 # undergrad-notes
 
-This is a compilation of notes from all the math and physics courses I've taken at Harvey Mudd College.
+This is a compilation of notes from most the math and physics courses I've taken at Harvey Mudd College.
 Contents are below, excluding the intentionally incomplete notes.
 
 <table>
@@ -72,29 +72,22 @@ Contents are below, excluding the intentionally incomplete notes.
  </tr>
  <tr>
     <th colspan = "3"><b style="font-size:30px">In Progress</b></td>
-    <td>PHYS134</td>
-    <td>Optics Laboratory</td>
-    <td>SP26</td>
- </tr>
- <tr>
-    <td>MATH176</td>
-    <td>Algebraic Geometry</td>
-    <td>SP26</td>
     <td>PHYS156</td>
-    <td>Found. of Field Theory</td>
+    <td>Fdns. of Field Theory</td>
     <td>SP26</td>
  </tr>
 </table>
 
-The three courses in `unfinished` are there for different reasons.
-* ASTR122 High-Energy Astrophysics (SP25).
-The existing notes are incredibly messy and incomplete and I don't really want to deal with that.
-* PHYS164 Particle Physics (SP25).
-I dropped this one after a couple of weeks.
-* MATH165 Numerical Analysis (FA25).
-I lost the motivation to take notes after a while. I may fill them in with the lecture notes later.
+The several courses in `unfinished` are there for different reasons.
+* The existing notes are messy and incomplete and I don't really want to deal with that right now.
+   * ASTR122 High-Energy Astrophysics (SP25)
+   * MATH176 Algebraic Geometry (SP26)
+* I never got into the content of the course, so I lost the motivation to take notes after a while.
+   * MATH165 Numerical Analysis (FA25)
+   * PHYS134 Optics Laboratory (SP26)
+* I dropped the course after a couple of weeks.
+   * PHYS164 Particle Physics (SP25)
 
-Also, I started work on this repo after already having finished the following courses.
-Maybe I'll get around to them in the future.
-* PHYS024 Mechanics and Wave Motion (SP23)
+Also, I started work on this repo after already having finished the following courses, so they're missing entirely.
 * MATH019 Single and Multivariable Calculus (FA22)
+* PHYS024 Mechanics and Wave Motion (SP23)

@@ -1,0 +1,298 @@
+\documentclass[../p134main.tex]{subfiles}
+\graphicspath{{\subfix{../figures/}}}
+
+\begin{document}
+
+\chapter{Unsorted Notes}
+\section{Lecture 1}     % statistics and data analysis
+There are lots of potential sources of error.
+The central limit theorem makes it easy to handle these!
+
+If we have some random error given by the sum of several individual sources of finite variance, then the overall random error in the measurement is a Gaussian
+\[ P(y) = \frac{1}{2\pi \sigma^2} \exp \left( - \frac{(y - \mu)^2}{2\sigma^2} \right), \]
+where $\mu$, $\sigma$, and $\sigma^2$ are the true mean, standard deviation, and variance of the distribution.
+
+But now suppose one source of error dominates with distribution $P(y)$, and we set up an $N$-trial experiment to get a mean $\overline y$.
+If we were to run this experiment several times to get a bunch of $\overline y$, those means form a distribution of their own.
+As $N \to \infty$ this distribution is a Gaussian.
+
+\section{Lecture 2}
+Now suppose we're given $N$ trials $\left\{ y_1, \ldots, y_N \right\}$ drawn independently according to a probability distribution $P(y)$ with mean $\mu$ and variance $\sigma^2$, both unknown to us.
+We'd like to estimate $\mu$ and attach an uncertainty to its estimate.
+
+First, we have the normalization condition:
+\[ \int_{-\infty}^{\infty} P(y) \,dy. \]
+The mean and variance are defined as
+\[ \left< y \right> \equiv \int_{-\infty}^{\infty}y P(y) \,dy = \mu, \qquad \left< (y - \mu)^2 \right> \int_{-\infty}^{\infty} (y - \mu)^2 P(y) \,dy = \sigma^2. \]
+The standard deviation is given by $\sqrt{\sigma^2} = \sigma$.
+
+Now for a quick side tangent on error propagation.
+If $y$ and $z$ are drawn independently from (potentially) different distributions, then after a linear approximation we can write
+\[ \left< f(y,z) \right> = \left< f(\mu_y, \mu_z) \right> + \left< \frac{\partial f}{\partial y} \Big|_{\mu_y, \mu_z} (y - \mu_y) \right> + \left< \frac{\partial f}{\partial z} \Big|_{\mu_y, \mu_z} (z - \mu_z) \right> = f(\mu_y, \mu_z). \]
+As for the variance,
+\begin{align*}
+    \left< \left[ f(y,z) - f(\mu_y, \mu_z)^2 \right] \right> &= \left< \left[ \frac{\partial f}{\partial y} \Big|_{\mu_y, \mu_z} (y - \mu_y) - \frac{\partial f}{\partial z} \Big|_{\mu_y, \mu_z} (z - \mu_z) \right] \right> \\
+    &= \left< \left( \frac{\partial f}{\partial y} \Big|_{\mu_y, \mu_z} \right)^2 (y - \mu_y)^2 \right> + \left< \left( \frac{\partial f}{\partial z} \Big|_{\mu_y, \mu_z} \right)^2 (z - \mu_z)^2 \right> \\
+    &\qquad\qquad + 2 \left< \left( \frac{\partial f}{\partial y} \Big|_{\mu_y, \mu_z} \right) \left( \frac{\partial f}{\partial z} \Big|_{\mu_y, \mu_z} \right) (y - \mu_y) (z - \mu_z) \right> \\
+    \sigma_f^2 &= \left( \frac{\partial f}{\partial y} \Big|_{\mu_y, \mu_z} \right)^2 \sigma_y^2 + \left( \frac{\partial f}{\partial z} \Big|_{\mu_y, \mu_z} \right)^2 \sigma_z^2 + 0.
+\end{align*}
+Yay, error propagation (and adding in quadrature)!
+
+Now back to the main task.
+First, we have the sample mean
+\[ \bar y = \frac{1}{N} \sum_{n=1}^{N} y_n. \]
+With this we can write
+\[ \left< \bar y \right> = \frac{1}{N} \sum_{n=1}^{N} \left< y_n \right> = \frac{1}{N} (N\mu) = \mu. \]
+So the sample mean $\bar y$ is an ``unbiased estimator'' for the true mean $\mu$.
+The variance of $\bar y$ is given by
+\begin{align*}
+    \left< (\bar y - \mu)^2 \right> &= \left< \left[ \frac{1}{N} \left( \sum_{n=1}^{N} - \frac{N}{N} \mu \right) \right]^2 \right> \\
+    &= \left< \frac{1}{N^2} \left( \sum_{n=1}^{N} (y_n - \mu) \right)^2 \right>. \\
+    \intertext{All of the cross terms are of the form $\left< (y_i - \mu) (y_j - \mu) \right>$ for $i \neq j$ and therefore vanish. So we're left with}
+    &= \frac{1}{N^2} \cdot N \sigma^2 = \frac{\sigma^2}{N}.
+\end{align*}
+This gives us the standard error of the mean (SEM)
+\[ s_{\bar y} = \frac{\sigma}{\sqrt{N}}; \]
+if we were to send out a bunch of people into the world to do $N$ trials each, the $\bar y$'s would follow a distribution with $s_{\bar y}$ as its standard deviation.
+So we should use our $N$ trials to say
+\[ \mu = \bar y \pm \frac{\sigma}{\sqrt{N}}. \]
+We have a way to approximate $\mu$, but not yet $\sigma$.
+Let's change that!
+
+The sample variance is
+\[ s^2 = \frac{1}{N-1} \sum_{n=1}^{N} (y_n - \bar y)^2. \]
+Its average is
+\begin{align*}
+    \left< s^2 \right> &= \frac{1}{N-1} \sum_{n=1}^{N} \left< (y_n - \bar y)^2 \right> \\
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \left< \big[ (y_n - \mu) - (\bar y - \mu) \big]^2 \right> \\
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \Big( \left< (y_n - \mu)^2 \right> + \left< (\bar y - \mu)^2 \right> - 2 \left< (y_n - \mu) (\bar y - \mu) \right> \Big) \\
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \Big( \sigma^2 + \frac{\sigma^2}{N} - 2 \left< (y_n - \mu) (\bar y - \mu) \right> \Big) \\
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \left( \sigma^2 + \frac{\sigma^2}{N} - 2 \left< (y_n - \mu) \left( \frac{1}{N} \sum_{n=1}^{N} (y_i - y) \right) \right> \right). \\
+    \intertext{In that last product all of the terms cancel except for the one with $i = n$, giving}
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \left( \sigma^2 + \frac{\sigma^2}{N} - 2 \left< \frac{1}{N} (y_n - \mu)^2 \right> \right) \\
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \left( \sigma^2 + \frac{\sigma^2}{N} - 2 \frac{\sigma^2}{N} \right) \\
+    &= \frac{1}{N-1} \sum_{n=1}^{N} \sigma^2 \left( \frac{N-1}{N} \right) = \sigma^2.
+\end{align*}
+So $s^2$ approximates $\sigma^2$.
+
+Some things to be careful about:
+\begin{itemize}[topsep=0pt]
+    \item The trials must be as independent as possible.
+    \item This doesn't account for systematic error!
+\end{itemize}
+Also note that during this lecture we haven't assumed normal statistics anywhere.
+
+\section{Lecture 3}
+So... what do we mean by the ``best'' estimate of $\mu$?
+We're taking some measurements from an underlying distribution, and we can ``reverse-engineer'' the probability of us getting those particular measurements.
+
+This suggests the principle of maximum likelihood: the max-likelihood estimate of $\mu$ for the underlying distribution \textit{is the one that maximizes the probability of the measurement results we got.}
+
+For instance, suppose $P(y)$ is normal, and we'll make guesses $\mu'$ and $\sigma'$ at the true means and standard deviations of the distribution.
+The probability that each of our $N$ trials $y_1, \ldots, y_n$ would come out within a small $\Delta y$ of the values we actually got is
+\begin{align*}
+    P(\textrm{meas.}) &= \prod_{n=1}^N \left( \frac{1}{\sqrt{2\pi \sigma'^2}} \exp \left( -\frac{(y_n - \mu')^2}{2\sigma'^2} \right) \Delta y \right) \\
+    &= \left( \frac{1}{\sqrt{2\pi \sigma'^2}} \Delta y \right)^N \exp \left[ -\frac{1}{2\sigma'^2} \sum_{n=1}^{N} (y_n - \mu')^2 \right].
+\end{align*}
+We seek the value of $\mu'$ that maximizes this expression.
+Alternatively, we seek that which minimizes the sum
+\[ \sum_{n=1}^{N} (y_n - \mu')^2. \]
+Differentiating with respect to $\mu'$ and setting the expression equal to zero gives
+\[ \mu' = \frac{1}{N} \sum_{n=1}^{N} y_n, \]
+just like we just saw!
+
+\bigskip    % moving into chi^2 fits
+
+We now know how to take repeated trials to get a dataset of several tuples $\left\{ x_m, \bar y_m, s_{\bar y_m} \right\}$.
+Now, if we're given $M$ of these data points and a proposed relationship $y = f(x; a, b, \ldots)$ where $a,b,\ldots$ are free parameters are $f$, how do we determine what those parameters are?
+What are the uncertainties associated with them, and how good is hte fit they describe?
+
+This boils down to making guesses about the parameters of the underlying distribution, so we can go back to the principle of maximum likelihood!
+The max-likelihood estimates of the parameters are the ones that maximize the probability of the measurement results we actually got.
+
+Assume each $\overline y_m$ comes from a normal distribution with true mean $f(x_m)$ and variance $s_{\bar y_m}^2$.
+The probability we seek is
+\[ P(\textrm{meas.}) = \prod_{m=1}^{M} \left( \frac{1}{\sqrt{2\pi s_{\bar y_m}^2}} \exp \left( -\frac{(\bar y_m - f(x_m))^2}{2 s_{\bar y_m}^2} \right) \Delta y \right). \]
+The only part of this expression that we actually care about in our optimization is
+\[ \chi^2 \equiv \sum_{m=1}^{M} \frac{(\bar y_m - f(x_m))^2}{s_{\bar y_m}^2}, \]
+which is to be minimized.
+
+The output of a $\chi^2$ (least squares) fit are
+\begin{itemize}[topsep=0pt]
+    \item the fit parameters that minimize $\chi^2$,
+    \item their uncertainties (which say the shifts that would reduce $P(\textrm{meas}.)$ by a factor of $\sqrt{e}$),
+    \item the minimized value of $\chi^2$ and the $\chi^2$ per degree of freedom (i.e., ``reduced $\chi^2$''), and
+    \item assuming this was a good estimate, the probability that random errors produce a $\chi^2$ bigger than what we got.
+    (This ``probability to exceed'' has an optimal value of 0.5.)
+\end{itemize}
+
+\section{Lecture 4}
+If our $f(x_m)$ were a perfect fit for our $M$ data points then we'd get $\left< \chi^2 / M \right> = 1$.
+But this is not the case---in reality, we have $f^{fit}(x_m)$, and this function has $p$ formerly-free parameters that the data points themselves helped determine.
+So we actually have $\left< \chi^2 / (M-p) \right>$.    % we "use up" two of the data points in fixing the parameters. we could force a perfect match for p of the points, and those points wouldn't contribute to chi^2.
+We therefore define the reduced chi-squared
+\[ \chi_\nu^2 = \frac{\chi^2}{\nu}, \]
+where $\nu = M - p$ is the number of degrees of freedom in the system.
+
+Interpreting different values of $\chi_\nu^2$:
+\begin{itemize}[topsep=0pt]
+    \item ($\chi_\nu^2 \ll 1$)
+    Maybe the experiment was lucky?
+    We overestimated uncertainties in the data (in which case, the uncertainties in the fut parameters are suspect)?
+    Different data points weren't as independent as we'd like?
+
+    \item ($\chi_\nu^2 \gg 1$)
+    Experiment was lucky, or uncertainties are underestimated.
+    Alternatively, the curve fit didn't find the \textit{global} minimum of $\chi^2$, or the function simply doesn't capture reality.
+\end{itemize}   % to see what counts as << or >> depends on the d.f. use PTE as a guide! for <<, we might have PTE larger than 0.99 (or 0.95). for >> we might have PTE smaller than 0.01 (or 0.05).
+
+% normalized residuals become useful when differently-sized points have different-sized error bars
+
+% try not to plot both x- and y-error bars! do some iterative error propagation and stuff.
+
+\section{Lecture 5}     % physics time!
+Today we'll re-derive the wave equation from Maxwell's equations.
+Recall the four equations in differential form:
+\begin{align*}
+    \nabla \cdot \mbf{E} &= \frac{\rho}{\epsilon_0}, & \nabla \cdot \mbf{B} &= 0, \\
+    \nabla \times \mbf{E} &= -\frac{\partial \mbf{B}}{\partial t} & \nabla \times \mbf{B}, &= \mu_0 \mbf{j} + \mu_0 \epsilon_0 \frac{\partial \mbf{E}}{\partial t}.
+\end{align*}
+We take the curl of Faraday's law and apply a vector calculus identity; see Ph51 notes.
+We end up with
+\[ \nabla^2 \mbf{E} = \mu_0 \epsilon_0 \frac{\partial^2 \mbf{E}}{\partial t^2}, \]
+the wave equation for the electric field with wave speed $c_0 = 1 / \sqrt{\mu_0 \epsilon_0}$.
+
+To see what happens in materials, though, we need to make a small change: rather than dealing with, say, charge density, we must distinguish between ``free charge'' and ``bound charge;'' the same goes for current density.   % note that the electric field, as it passes through a material, induces nonzero charge densities. this is why we're taking this approach!
+
+All we need to do is change Gauss's law and Ampere's law.
+For Gauss, we can immediately write
+\begin{align*}
+    \nabla \cdot \mbf{E} &= \left( \frac{\rho_\textrm{free}}{\epsilon_0} + \frac{\rho_\textrm{bound}}{\epsilon_0} \right). \\
+    \intertext{We'd like to get rid of the bound charge density. So let's write}
+    \epsilon_0 \nabla \cdot \mbf{E} - \rho_\textrm{bound} &= \rho_\textrm{free}, \\
+    \intertext{and define an electric field $\mbf{P}$ via $\nabla \cdot \mbf{P} = -\rho_\textrm{bound}$. Then Gauss becomes}
+    \nabla \cdot (\epsilon_0 \mbf{E} + \mbf{P}) &= \rho_\textrm{free}. \\
+    \intertext{Now let the $\mbf{D} \equiv \epsilon_0 \mbf{E} + \mbf{P}$; then we get}
+    \nabla \cdot \mbf{D} &= \rho_\textrm{free}.
+\end{align*}
+Great, but two questions.
+\begin{itemize}[topsep=0pt]
+    \item What is $\mbf{P}$?
+    We know the expression $\nabla \cdot \mbf{P}$ has units of charge per volume, meaning $\mbf{P}$ has units of (charge-distance)/(volume).
+    Thus the ``polarization density'' $\mbf{P}$ is the electric dipole moment per volume!
+
+    For example, an bunch of +- dipoles arranged in a ``lattice'' all with the same orientation produces $\rho_\textrm{bound} = 0$, meaning $\mbf{P}$ is constant.
+    But if we have a few dipoles that form a ``windmill'' with the negative charge in the middle, we have $\rho_\textrm{bound} < 0$ in the center, meaning $\mbf{P}$ is created there (and the opposite for the positive exterior).
+
+    \item What is $\mbf{D}$?
+    This was not answered in lecture (sad face)     % D is the field imposed by external charge, and E is the total electric field after the material does its material-y things and charges rearrange.
+\end{itemize}
+Now let's work on Ampere's law.
+Using what we've done with Gauss's law, we can write
+\begin{align*}
+    \nabla \times \mbf{B} &= \mu_0 \mbf{j}_\textrm{free} + \mu_0 \mbf{j}_\textrm{mag} + \mu_0 \frac{\partial \mbf{P}}{\partial t} + \mu_0 \epsilon_0 \frac{\partial \mbf{E}}{\partial t} \\     % i don't really understand where this comes from...?
+    &= \mu_0 \mbf{j}_\textrm{free} + \mu_0 \mbf{j}_\textrm{mag} + \mu_0 \frac{\partial \mbf{D}}{\partial t}. \\
+    \intertext{Now we want to hide $\mbf{j}_\textrm{mag}$! So let's rearrange:}
+    \nabla \times \mbf{B} - \mu_0 \mbf{j}_\textrm{mag} &= \mu_0 \mbf{j}_\textrm{free} + \mu_0 \frac{\partial \mbf{D}}{\partial t}, \\
+    \intertext{and define $\nabla \times \mbf{M} = \mbf{j}_\textrm{mag}$ so that}
+    \nabla \times \left( \frac{\mbf{B}}{\mu_0} - \mbf{M} \right) &= \mbf{j}_\textrm{free} + \frac{\partial \mbf{D}}{\partial t}. \\
+    \intertext{Now let $\mbf{H} = \mbf{B} / \mu_0 - \mbf{M}$. Then we're left with}
+    \nabla \times \mbf{H} &= \mbf{j}_\textrm{free} + \frac{\partial \mbf{D}}{\partial t}.
+\end{align*}
+Now we ask again.
+\begin{itemize}[topsep=0pt]
+    \item What is $\mbf{M}$?
+    The expression $\nabla \times \mbf{M}$ has units of current per area, meaning $\mbf{M}$ has units of (current-area)/volume.
+    Thus ``magnetization density'' $\mbf{M}$ is the magnetic dipole per unit volume.
+
+    Similar to $\mbf{P}$, consider a bunch of little current loops arranged in a row, oriented in the same direction; there is no net $\mbf{j}_\textrm{mag}$, so $\mbf{M}$ is constant.
+    But if we have a bunch of magnetic moments whose vectors create a closed CW cycle in space, the cycle's interior has a net current $\mbf{j}_\textrm{mag}$ into the board and so here $\nabla \times \mbf{M}$ points into the board.
+    The opposite goes for outside the cycle.
+
+    \item What is $\mbf{H}$?
+    Also not covered in lecture (sad)
+\end{itemize}
+This gives us a new set of Maxwell's equations!
+See the slides.
+
+\section{Lecture 6}
+Note that we can write
+\[ \mbf{E} = \frac{\mbf{D} - \mbf{P}}{\epsilon_0}, \qquad \mbf{B} = \mu_0 (\mbf{H} + \mbf{M}). \]
+The fields $\mbf{D}, \mbf{H}$ are the fields that would exist without the material there, and $\mbf{P}, \mbf{M}$ encode the response from the material.
+
+In linear media, lots of these fields are proportional to one another.
+For electric fields:
+\begin{align*}
+    \mbf{P} &= \chi_e \epsilon_0 \mbf{E}, & \mbf{E} &= \frac{1}{(1 + \chi_e) \epsilon_0} \mbf{D} = \frac{1}{\kappa_e \epsilon_0} \mbf{D} = \frac{1}{\epsilon} \mbf{D}. \\
+    \intertext{The idea is that the external field $\mbf{D}$ displaces the material's positive and negative charges in such a way tht generates a new field pointing in the opposite direction. Hence $\mbf{E} \propto \mbf{D} - \mbf{P}$. Now for magnetic fields:}
+    \mbf{M} &= \chi_m \mbf{H}, & \mbf{B} &= (1 + \chi_m) \mu_0 \mbf{H} = \kappa_m \mu_0 \mbf{H} = \mu \mbf{H}.
+\end{align*}
+Here a similar thing happens, except the permanent magnetic dipoles $\vec \mu$ aligns with the external field $\mbf{H}$, and the field $\mbf{M}$ created by that dipole aligns with the dipole and has an additive effect.
+Hence $\mbf{B} \propto \mbf{H} + \mbf{M}$.
+
+Anyway, we now have a new set of Maxwell's equations:
+\begin{align*}
+    \nabla \cdot \mbf{D} &= \rho_\textrm{free}, & \nabla \cdot \mbf{B} &= 0, \\
+    \nabla \times \mbf{E} &= - \frac{\partial \mbf{B}}{\partial t}, & \nabla \times \mbf{H} &= \mbf{j}_\textrm{free} + \frac{\partial \mbf{D}}{\partial t}.
+\end{align*}
+We can use these to get a new and improved version of the wave equation, just as we did before:
+\[ \nabla^2 \mbf{E} = \mu \epsilon \frac{\partial^2 \mbf{E}}{\partial t^2}. \]
+The new wave speed is
+\[ c = \frac{1}{\sqrt{\epsilon \mu}} = \frac{c_0}{n}, \]
+where $n = \sqrt{\kappa_e \kappa_m}$ is the material's index of refraction.
+
+Working in transparent linear media we're often going to play pretty ``fast anf loose'' and say $\mu \approx \mu_0$.
+
+% Specialization to plane waves, just like in Ph51.
+% Specialization to monochromatic (i.e., sinusoidal) plane waves. Very familiar.
+
+Now, to se us up for success in the future, we'll write our fields in a way that makes $|\mbf{E}_1 + \mbf{E}_2|^2$ easier to compute:
+\begin{align*}
+    \mbf{E} &= \mbf{E}_0 \cos (kx - \omega t + \varphi_0) \\
+    &= \Re \left( \mbf{E}_0 e^{i(kx - \omega t + \varphi_0)} \right) \\
+    &= \frac{\mbf{E}_0}{2} e^{i \varphi_0} e^{i(\mbf{k} \cdot \mbf{x} - \omega t)} + \frac{\mbf{E}_0}{2} e^{-i \varphi_0} e^{-i(\mbf{k} \cdot \mbf{x} - \omega t)}, \\
+    \intertext{where $\mbf{k}$ is the propagation direction ``wave vector''. Let's give the coefficients some names:}
+    &= \mbf{E}_0^{(+)} e^{i(\mbf{k} \cdot \mbf{x} - \omega t)} + \mbf{E}_0^{(-)} e^{-i(\mbf{k} \cdot \mbf{x} - \omega t)}.
+\end{align*}
+Let's call these terms $\mbf{E}^{(+)}$ and $\mbf{E}^{(-)}$, respectively.
+We can therefore write the intensity
+\[ \left< |\mbf{S}| \right> = \frac{\left< |\mbf{E} \times \mbf{B}| \right>}{\mu} = \frac{\left< |\mbf{E}|^2 \right>}{\mu c} = \frac{\left< 2 \mbf{E}^{(+)} \cdot \mbf{E}^{(-)} \right>}{\mu c}. \]     % only the cross terms in |E+ + E-| survive the time average.
+This applies very generally, not just to monochromatic plane waves!
+
+\section{Lecture 7}
+didn't write anything lol (just a slightly more advanced version of reflection/transmission from E\&M)
+
+\section{Lecture 8}
+some more stuff from the last time...
+
+\bigskip
+\bigskip
+\bigskip
+
+Consider a Michelson interferometer (figure in slides).
+
+Do a whole bunch of math to determine the relationship between the intensity $I_\textrm{IN}$ put into a system (from the sun, in the schematic) and the intensity $I_\textrm{OUT}$ detected by the sensor.
+
+\section{Lecture 9}
+Now let's look a bit more closely at the coherence function $g^{(1)}(\tau)$:
+\begin{itemize}[topsep=0pt]
+    \item $g^{(1)}(\tau) = [g^{(1)}(\tau)]^*$.
+\end{itemize}
+
+For two-wavelength sources there's technically some microscopic beating, but for visible sources it happens much too quickly for us to see.
+So the input intensity is the sum of the component intensities, since there's roughly no interference.
+
+In general, we have
+\[ I_\textrm{OUT} = \frac{1}{2} I_\textrm{IN} \left[ 1 - \Re [g^{(1)}(\tau)] \right]. \]
+
+\section{Lecture 10}
+I don't think I wrote anything down here...
+
+\section{Lecture 11}
+Same here!
+
+\section{Lecture 12}
+
+
+
+\end{document}

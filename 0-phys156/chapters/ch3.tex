@@ -1,0 +1,410 @@
+\documentclass[../p156main.tex]{subfiles}
+\graphicspath{{\subfix{../figures/}}}
+
+\begin{document}
+
+\chapter{Topological Solitons}
+\section{One-Dimensional Solitons}
+So far we've seen dispersive (electromagnetic) and non-dispersive (Klein-Gordon) field solutions, all of which have looked like waves or ripples over some constant background.
+When we take a step back and examine scalar fields with several, truly distinct ground states, we can get non-dispersive, localized, stable configurations called solitons.
+In particular, we'll look at the class of ``topological solitons'', also known as ``topological defects''.
+
+Let's begin with the one-dimensional case in which $V(\varphi) = \lambda (\varphi^2 - \varphi_0^2)^2$.
+Of course, the minima $\varphi(x) = \pm \varphi_0$ are both field solutions, but there are also ``kinked'' (and ``anti-kinked'') solutions that swoop up or down like sigmoids; we'd like these to be the minimum-energy configurations satisfying the boundary conditions $\varphi(\pm \infty) = \pm \varphi_0$ and $\varphi(\pm \infty) = \mp \varphi_0$, respectively.
+
+To determine their functional forms, let $\dot \varphi = 0$ so that the energy functional
+\[ E[\varphi] = \int_{-\infty}^{\infty} dx \left( \frac{1}{2} \varphi'^2 + V(\varphi) \right) \equiv \int_{-\infty}^{\infty} dx \, \mathcal E(\varphi, \varphi') \]
+lacks a kinetic term.
+By the Euler-Lagrange equation, $E$ is minimized if
+\[ \frac{d}{dx} \left( \frac{\pa \mathcal E}{\pa \varphi'} \right) = \frac{\pa \mathcal E}{\pa \varphi} \;\implies\; \varphi'' = \frac{\pa V}{\pa \varphi} = 4\lambda \varphi (\varphi^2 - \varphi_0^2). \]
+This isn't a particularly nasty differential equation, but it isn't nice either.
+We can make it nicer by exploiting the fact that $\mathcal E$ has no explicit dependence on $x$, meaning the Legendre transform $\Omega$ of $\mathcal E$ is conserved in $x$ (just like the Hamiltonian in $t$):
+\[ \Omega \equiv \varphi' \frac{\pa \mathcal E}{\pa \varphi'} - \mathcal E = \frac{1}{2} \varphi'^2 - V(\varphi). \]
+Combining $d\Omega / dx = 0$ with our boundary conditions and the convergence condition $\varphi' \to 0$ at infinity, we can see that $\Omega = 0$ everywhere!
+This gives the differential equation
+\[ \frac{1}{2} \varphi'^2 = V(\varphi) \;\implies\; \frac{d\varphi}{dx} = \pm \sqrt{2 V(\varphi)}, \]
+which is much nicer.
+Specifying the $\pm$ tells us which soliton we're working with (kinked or anti-kinked), based on the derivative $d\varphi / dx$.
+If we set $\pm \to +$ and choose $\varphi(0) = 0$ (we can make it cross the $x$-axis wherever we want), then the solution is \vspace{-6pt}
+\begin{align*}
+    x &= \int_{0}^{\varphi(x)} \frac{d\varphi}{\sqrt{2 V(\varphi)}} = \int_{0}^{\varphi(x)} \frac{d\varphi}{\sqrt{2\lambda} |\varphi^2 - \varphi_0^2|}. \\
+    \intertext{Looking at our kinked solution, $\varphi_0 > \varphi$, meaning}
+    &= \frac{1}{2\lambda} \int_{0}^{\varphi(x)} \frac{d\varphi}{\varphi_0^2 - \varphi^2}. \\
+    \intertext{Substituting $\varphi = \varphi_0 \tanh u$ gives}
+    &= \frac{1}{\varphi_0 \sqrt{2\lambda}} \int_{0}^{u} du = \frac{u}{\varphi_0 \sqrt{2\lambda}},
+\end{align*}
+so the field solution is
+\[ \varphi(x) = \varphi_0 \tanh (\varphi_0 \sqrt{2\lambda} \, x). \]
+This is the sigmoid-looking curve we characterized earlier!
+The energy density associated with this solution is
+\[ \mathcal E = \frac{1}{2} \varphi'^2 + V(\varphi) = \frac{2\lambda \varphi_0^4}{\cosh^4 (\varphi_0 \sqrt{2\lambda} \, x)}, \]
+shaped sort of like a bell curve about the origin.
+So the energy in the soliton is therefore around the kink in the field, and the total energy is
+\[ E = \int_{-\infty}^{\infty} \mathcal E \, dx = \frac{4}{3} \sqrt{2\lambda} \, \varphi_0^3. \]
+This lump therefore behaves like a particle with mass
+\[ M_{\rm sol} = \frac{E_{\rm rest}}{c^2} = \frac{4}{3c^2} \sqrt{2\lambda} \, \varphi_0^3, \]
+which is very large (for small $\lambda$) compared with the fluctuation mass
+\[ M_{\rm qf}^2 = \frac{\pa^2 V}{\pa\varphi^2} \Big|_{\varphi_0} \frac{\hbar^2}{c^2} = 4\lambda \varphi_0^2 \frac{\hbar^2}{c^2}. \]
+Note that our Lagrangian $\mathcal L$ is Lorentz-invariant, meaning we can move into a frame in which the soliton is moving and get relativistic effects like length contraction.
+
+We can further characterize the stability of these lumps using the notion of charge.
+Recalling the mathematical identity $\epsilon^{\mu \nu} \pa_\mu \pa_\nu \varphi = 0$, we can write
+\[ 0 = \pa_\mu (\epsilon^{\mu \nu} \pa_\nu \varphi) = \pa_\mu J^\mu, \]
+with the conserved current $J^\mu = \epsilon^{\mu \nu} \pa_\nu \varphi$.
+Out of this falls a topological charge
+\[ Q = \int_{-\infty}^{\infty} dx \, \rho = \varphi(\infty) - \varphi(-\infty), \]
+which in the $\varphi^4$ theory may evaluate to $Q = 0$ (in the trivial case) or $Q = \pm 2 \varphi_0$ (in the kinked cases).
+Solitons with different $Q$ cannot be transformed into one another by any local dynamics or interactions.
+
+We can expand upon this notion of a soliton in several ways.
+Most well-known is the Sine-Gordon system, which has $V(\varphi) = \alpha (1 - \cos b\varphi)$.
+Here we get a rich array of possible solitons---they may now exist between any adjacent pair of ground states, indexed by $\varphi_n = 2\pi n / b$ with $n \in \Z$.
+The topological charge may take the values $Q = 2 \pi n / b$, where $n = 0$ is trivial.
+
+Such a Sine-Gordon configuration may arise when, for example, a long material initially in $\varphi = 0$ undergoes a phase transition in which each point settles into $\varphi = \pm \varphi_0$; each region of constant $\varphi$ tries to influence its neighbors to flip, taking more energy as the regions get longer.
+
+
+
+
+
+
+\chapter{Raw Notes}
+\section{Lecture 20 (Solitons: 1D origin / 2D winding)}
+Let's turn to the 2D case now.
+We still have the $\varphi^4$ potential
+\[ V(\varphi) = \lambda (\varphi^2 - \varphi_0^2)^2, \]
+which has two minima at $\varphi = \pm \varphi_0$.
+The energy in this soliton is
+\[ E = \int d^2 x \left[ \frac{1}{2} (\nabla \varphi) \cdot (\nabla \cdot \varphi) + V(\varphi) \right], \]
+so to have finite energy we need $\varphi \to \pm \varphi_0$.
+There are two possibilities:
+\begin{itemize}[topsep=0pt]
+    \item the boring one, for which $\varphi \to \varphi_0$ for all $r \to \infty$; and
+    
+    \item the interesting one, for which the field has different minima in different directions.
+    
+    Let's try to build a two-dimensional soliton by letting $\varphi(x \to \infty) = \varphi_0$ and $\varphi(x \to -\infty) = - \varphi_0$.
+    Since $\varphi$ is continuous, there must be at least two values of $\varphi$ at which we switch between $\varphi$ and $-\varphi_0$.
+    The energy in any $\Delta \phi$ wedge looks like
+    \[ E = \int r \, dr \, \Delta \theta \, V(\varphi), \]
+    and $V(\varphi)$ diverges, meaning this integral also diverges.
+    We don't have a finite-energy soliton like we saw before!
+\end{itemize}
+As it turns out, finite-energy solitons only exist when there is a (topologically) nontrivial mapping from the geometry of ``spatial infinity'' to the space of ground states.
+The reason our attempt above didn't work was because we were trying to map
+\[ {\rm circle} \to \left\{ -\varphi_0, \varphi_0 \right\}, \]
+and there is no such map that is both continuous and nontrivial.
+But we \textit{can} do this if we take our minima of $V(\Phi) = \lambda (|\Phi|^2 - \Phi_0^2)$ to be $\Phi = \Phi_0 e^{i \alpha}$, since this is essentially a circle of minima.
+
+Let's discuss winding number, which is the topological charge in 2D.
+It counts how many times we ``wind'' around the ground-state circle per turn of the spatial circle.
+This is a result of the fact that the map $U : {\rm infinity} \to {\rm ground}$ need not be injective---for instance, we can write
+\[ U_n(\theta) = e^{in \theta}, \quad n \in \Z, \]
+which is a map of winding number $n$.
+Note that
+\[ n = \frac{i}{2\pi} \int_{0}^{2\pi} d\theta \, U \frac{\pa U^*}{\pa \theta}. \]
+Note also that the winding number $n$ doesn't change under continuous deformations of $U$, meaning it's \textit{always} an integer!
+
+\section{Lecture 21 (Solitons: Derrick's / Vortices)}
+Unfortunately, Derrick's theorem states that, in $2+D$ dimensions, there are no finite-energy scalar solitons that are stable and time-independent.
+
+Let's see this in a 2D example.
+Our ansatz is $\Phi(r, \theta) = \Phi_0 f(r) e^{i n \theta}$; we can see that the gradient is
+\[ \nabla \Phi = \Phi_0 e^{in\theta} \left[ \frac{df}{dr} \hat r + \frac{ifn}{r} \hat \theta \right] \;\implies\; |\nabla \Phi|^2 = \Phi_0^2 \left( \frac{df}{dr} \right)^2 + \frac{\Phi_0^2 n^2 f^2}{r^2}, \]
+so we can write the energy
+\[ E = \int d^2 \mbf{r} \left[ \frac{1}{2} (\nabla \Phi) \cdot (\nabla \Phi) + V(\Phi) \right]. \]
+We'll split this integral into a finite piece and an infinite piece, split at $r = r_0$ satisfying $|f(r)| \simeq 1$ for $r > r_0$.
+The infinite piece evaluates to
+\[ E_2 = \Phi_0^2 n^2 \int_{0}^{2\pi} d\theta \int_{r_0}^{\infty} r \,dr \frac{|f(r)|^2}{r^2} = 2\pi \Phi_0^2 n^2 \ln \left( \frac{\infty}{r_0} \right), \]
+which diverges in violation of finite energy.
+Bummer.
+
+Now let's see the general argument.
+Suppose we're in $D$ dimensions with $N$ real scalar fields $\varphi^a$.
+Define the ground-state configuration $V(\varphi_{\rm g.s.}) = 0$, where the potential $V(\varphi)$ is positive semi-definite.
+The energy is
+\[ E = \sum_{a}^{} \int d^D x \left[ \frac{1}{2} (\nabla \varphi^a)^2 + V(\varphi^a) \right] = E_1 + E_2, \]
+where $E_1, E_2 \geq 0$.
+Suppose, for contradiction, that there is a stable, static, nontrivial soliton $\varphi_S^a(r)$.
+Define another field configuration $\varphi_\lambda^a(r) = \varphi_S^a(\lambda r)$, the energy of which is
+\begin{align*}
+    E_\lambda &= \sum_{a}^{} \left( \int d^D r \frac{1}{2} (\nabla \varphi_S^a(\lambda r))^2 + \int d^D r V(\varphi_S^a(\lambda r)) \right). \\
+    \intertext{By the chain rule, deifning $u_i = \lambda r_i$ gives}
+    &= \sum_{a}^{} \left( \int \frac{d^D u}{\lambda^D} \frac{1}{2} \left( \frac{\pa u_i}{\pa r_i} \nabla_u \varphi_S^a(u) \right)^2 + \int \frac{d^D r}{\lambda^D} V(\varphi_S^a(u)) \right) \\
+    &= \sum_{a}^{} \left( \int \frac{d^D u}{\lambda^D} \frac{1}{2} \left( \lambda \nabla_u \varphi_S^a(u) \right)^2 + \int \frac{d^D r}{\lambda^D} V(\varphi_S^a(u)) \right). \\
+    \intertext{These integrals look the same as in our original configuration, so}
+    &= \frac{1}{\lambda^D} \lambda^2 E_1 + \frac{1}{\lambda^D} E_2.
+\end{align*}
+Extremizing:
+\[ \frac{dE_\lambda}{d\lambda} \Big|_{\lambda = 1} = (2-D) (1)^{2-D-1} E_1 - D(1)^{-D-1} E_2 = 0. \]
+So we get $-(D=2) E_1 = D E_2$, contradicting the fact that $E_1, E_2 \geq 0$ (unless $E_1, E_2 = 0$, in which case the solution is trivial).
+
+Not all is lost---we can still have lower-dimensional solitons in higher-dimensional spaces.
+\begin{itemize}[topsep=0pt]
+    \item For example, in 2D we can have a real scalar field with ground states $\pm \varphi_0$ in different halves of the plane.
+    They are separated by a one-dimensional topological ``strings''.
+    These strings have finite energy per unit length, even if their total energy is unbounded.
+
+    \item In 3D we see ``domain walls'', which behave in the same way.
+\end{itemize}
+
+\bigskip
+
+Let's now discuss vortices.
+We just saw that the kinetic term $|\nabla \Phi|^2$ was bad, since it led to a divergent integral.
+To fix this, let's instead imagine a kinetic term as $|\nabla \varphi + \square|^2$, so that the two terms cancel in the limit $r \to \infty$.
+We can accomplish this using covariant derivatives if the scalar $\Phi$ interacts with electromagnetism (or some other gauge-invariant theory).
+
+Let's now try to construct a vortex, which is a two-dimensional soliton that depends on $\Phi$ and $A^\mu$.
+We'd like to write
+\[ \Phi(r, \theta) \longrightarrow U(\Phi) \Phi_0, \]
+as $r \to \infty$, where $U(\Phi)$ has a nontrivial winding number.
+The lowest-energy such $U$ usually corresponds to $U(\Phi) = e^{in \theta}$.
+
+There's apparently a problem, here, because $\Phi(\theta) = e^{in \theta} \Phi_0$ looks like a gauge transformation of $\Phi(\theta) = \Phi_0$ with $\lambda(\theta) = -n\theta / q_e$.
+It turns out that this is an invalid gauge transformation---it's instructive to try it anyway and see what goes wrong.
+
+Let's start from the trivial solution $\Phi_{\rm tr} = \Phi_0$, $A_{\rm tr}^\mu = 0$ and perform a gauge transformation with the proposed $\lambda$.
+Then the field after the transformation is
+\[ \Phi = e^{-i q_e \lambda} \Phi_0 = e^{in \theta} \Phi_0, \qquad A^\mu = 0 + \pa^\mu \lambda. \]
+Computing the gradient gives $\mbf{A} = -\nabla \lambda = \frac{n}{q_e r} \hat \theta$.
+
+\section{Lecture 22 (Solitons: Vortices / NAGT motivation)}
+Continuing from last time.
+We can see that the trivial solution has $E = 0$, and we will show that the transformed solution has $E \neq 0$, making it a physically distinct state.
+
+Consider a counterclockwise circle of radius $R$ centered at the origin.
+We'd like to compute the magnetic flux through the surface $S$ the circle encloses:
+\begin{align*}
+    {\rm flux} &= \int_S \mbf{B} \cdot d\mbf{a} \\
+    &= \int_S (\nabla \times \mbf{A}) \cdot d\mbf{a} \\
+    &= \oint_{\pa S} \mbf{A} \cdot d\mbf{l} \\
+    &= \oint_{\pa S} \frac{n}{q_e R} \hat \theta \cdot \hat \theta d\mbf{l} = \frac{2\pi n}{q_e}.
+\end{align*}
+So in the transformed solution there is a nonzero flux proportional to the winding number $n$.
+Note also that there is no electric field, since
+\[ \mbf{E} = -\nabla A^0 - \frac{1}{c} \frac{\pa \mbf{A}}{\pa t}. \]
+These results are different from what we see in the trivial!
+This is a manifestation of the fact that the gauge parameter $\lambda(\theta)$ is not differentiable at the origin, meaning it is not a valid gauge transformation.
+
+But at large $r$, we still expect $\Phi$ and $A^\mu$ to look like a gauge transformation of the trivial solution.
+So we should modify our approach at $r \to 0$ to remove the singularity and make energy density finite everywhere.
+
+To this end, make an ansatz
+\[ \Phi(r, \theta) = \Phi_0 e^{in \theta} F(r), \quad \mbf{A}(r, \theta) = \frac{n}{q_e r} \hat \theta G(r), \]
+where $F(r), G(r) \to 1$ for $r \to \infty$, and $F(r), G(r) \to 0$ for $r \to 0$.
+This is called the Nielsen-Olsen vortex (for $n=1$).
+
+The equations of motion are complicated and not important.
+See the notes if you're interested in the future.
+
+Stuff happens in superconductors!
+Pinning with vortices in Type-II superconductors.
+
+\bigskip
+
+Let's now take a quick look at solitons in 3D.
+Certainly, these will be even more complicated than what we saw in 2D; we'll use our knowledge of topological charge to guess at kinds of theories that give 3D solitons.
+(Spoiler: we will see that these solitons are magnetic monopoles.)
+
+Let's first ask: what kind of field theory can give solitons in 3D?
+We know that ``spatial infinity'' in 3D looks like a sphere, so we need a theory with three fields $\varphi^1, \varphi^2, \varphi^3$ that satisfy
+\[ (\varphi^1)^2 + (\varphi^2)^2 + (\varphi^3)^2 = \varphi_0^2. \]
+A very simple example looks like
+\[ V(\varphi^i) = \lambda \left( (\varphi^1)^2 + (\varphi^2)^2 + (\varphi^3)^2 - \varphi_0^2 \right)^2. \]
+The result is a symmetry in which the field can be rotated amongst themselves using any transformation in $\operatorname{SO}(3)$.
+
+Like before, we'll rescue ourselves from Derrick's theorem by coupling to a vector field.
+The group $\operatorname{SO}(3)$ parametrizes all gauge transformations we might think of.  % is this correct...?
+
+Stuff about abelian versus non-abelian gauge theories.
+Three vector fields.
+If the ground state is zero for two components and finite for another, the Higgs mechanism produces two massive vector fields(?) and modifies the propagation, leaving one component alone to behave like a normal EM field.
+
+\section{Lecture 23 (Monopoles)}
+Today we're not going to talk about solitons, taking a detour into monopoles.
+
+Our first attempt might look like
+\[ \mbf{B} = \frac{g}{r^2} \, \hat r, \]
+which would require $\nabla \cdot \mbf{B} = 4\pi \rho_m$ for some ``magnetic charge'' $\rho_m$.
+Our goal would be to find a vector potential that produces this monopole.
+In our formulation, the issue we run into is that $\mbf{B} = \nabla \times \mbf{A}$, meaning $\nabla \cdot \mbf{B} = 0$.
+Still, it will be instructive for us to try and mimic the monopole as closely as possible!
+
+Dirac proposed the vector potential
+\[ \mbf{A}_I(\mbf{r}) = \frac{g (1 - \cos\theta)}{r \sin \theta} \, \hat \phi, \]
+which has $\nabla \times \mbf{A} = (g / r^2) \hat r$.
+Interesting.
+The apparent singularity at $\theta = 0$ turns out to be fine (HW), but we still have a singularity at $\theta = \pi$.
+(Dirac interpreted this monopole as the end of a very long, very thin solenoid called a Dirac string.)
+
+Let's now propose another vector potential
+\[ \mbf{A}(\mbf{r}) = -\frac{g(1 + cos \theta)}{r \sin \theta}, \]
+which still gives the B-field we want, but now has a singularity at $\theta = 0$ and not at $\theta = \pi$.
+This suggests that we imagine space as an infinite ``ball'', where on the top hemisphere we use $\mbf{A}_I$ and on the bottom we use $\mbf{A}_{II}$; we can do this as long as the two vectors are related by a gauge transformation.
+
+The gauge parameter must satisfy
+\[ \nabla \lambda = \mbf{A}_{II} - \mbf{A}_I = -\frac{2g}{r \sin \theta} \hat \phi. \]
+Since
+\[ \nabla \cdot \hat \phi = \frac{1}{r \sin \theta} \frac{\pa}{\pa \phi}, \]
+we can see that $\lambda = 2g \phi$.
+Yay!
+
+Now consider a complex scalar field $\Phi$ that is charged under electromagnetism with charge $q_e$.
+Then under the above gauge transformation we get
+\begin{align*}
+    \Phi(\mbf{r}, t) &\longrightarrow e^{-i q_e \lambda(\mbf{r})} \Phi(\mbf{r}, t). \\
+    \intertext{At the equator we have}
+    &= e^{2i q_e g \phi} \Phi(\mbf{r}, t),
+\end{align*}
+leading to $2 q_e g = n$ for integer $n$.
+It follows that the charge is quantized with
+\[ q_e = n \left( \frac{1}{2g} \right). \]
+A few properties of the Dirac monopole (often called the (a?) ``fundamental'' monopole):
+\begin{itemize}[topsep=0pt]
+    \item It's pointlike
+    \item It has quantized magnetic and electric charges
+    \item Its mass can be anything!
+    Notice that monopoles have $E = \int \frac{1}{2} |\mbf{B}|^2 d^3 \mbf{r} \to \infty$, which is the same thing that happens with point electric charges...
+\end{itemize}
+
+\bigskip
+
+Let's get into the physics of all this.
+The material here is going to be more challenging than what we've seen so far.
+
+\section{Lecture 24 (NAGT)}
+We will study non-abelian gauge theory, using $\operatorname{SO}(3)$ as an entry point.
+Our gauge transformations look something like
+\[ \varphi'(\mbf{r}, t) = e^{-ig \lambda^j(\mbf{r}, t) \hat T^j} \varphi(\mbf{r}, t) \equiv U(\mbf{r}, t) \varphi(\mbf{r}, t), \]
+where $\lambda^j(\mbf{r}, t) \hat T^j$ is a linear combination of the Hermitian matrices
+\[ \hat T^1 = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & -i \\ 0 & i & 0 \end{bmatrix}, \quad \hat T^2 = \begin{bmatrix} 0 & 0 & i \\ 0 & 0 & 0 \\ i & 0 & 0 \end{bmatrix}, \quad \hat T^3 = \begin{bmatrix} 0 & -i & 0 \\ 0 & i & 0 \\ 0 & 0 & 0 \end{bmatrix}. \]
+
+What we'd like to show is that $(D_\mu \varphi)' = U (D_\mu \varphi)$.
+Key to this will be the fact that, in the non-abelian case, the four-potential transforms like
+\[ A_\mu' = U A_\mu U^\dagger + \frac{i}{g} (\pa_\mu U) U^\dagger. \]
+Note that this generalizes what we saw much earlier in the abelian case, in which $U = e^{i q_e \lambda}$ (and $g = q_e$).
+
+We will study non-abelian transformations in the infinitesimal limit
+\[ U = e^{-i g \lambda^j \hat T^j} \approx \hat I - ig \lambda^j \hat T^j. \]
+For one, the scalar $\varphi$ transforms like
+\begin{align*}
+    \varphi' &= (\hat I - ig \lambda^j \hat T^j) \varphi, \\
+    \intertext{so}
+    \pa_\mu \varphi' &= -ig \pa_\mu \lambda^j \hat T^j \varphi + (\hat I - ig \lambda^j \hat T^j) \pa_\mu \varphi.
+\end{align*}
+The transformation of the potential is a bit more involved:
+\begin{align*}
+    A_\mu' &= A_\mu' = U A_\mu U^\dagger + \frac{i}{g} (\pa_\mu U) U^\dagger; \\
+    \intertext{keeping the terms to first order:}
+    &= A_\mu - ig \lambda^j \hat T^j A_\mu + ig \lambda^j A_\mu \hat T^j + \pa_\mu \lambda^j \hat T^j \\
+    &= A_\mu + \pa_\mu \lambda^j \hat T^j - ig lk^j \left( \hat T^j A_\mu - A_\mu \hat T^j \right) \\
+    &= A_\mu + \pa_\mu \lambda^j \hat T^j - ig \lambda^j [\hat T^j, A_\mu].
+\end{align*}
+Plugging everything into the covariant derivative, we get
+\begin{align*}
+    (D_\mu \varphi)' &\approx \pa_\mu \varphi' + ig A_\mu' \varphi' \\
+    &= -ig \pa_\mu \lambda^j \hat T^j \varphi + (\hat I - ig \lambda^j \hat T^j) \pa_\mu \varphi \\
+    &\qquad\qquad + ig \left( A_\mu + \pa_\mu \lambda^j \hat T^j - ig \lambda^j [\hat T^j, A_\mu] \right) \left( \hat I - ig \lambda^k \hat T^k \right) \varphi. \\
+    \intertext{Expanding and throwing away higher-order terms:}
+    &= \left( \hat I - ig \lambda^j \hat T^j \right) + ig A_\mu \left( \hat I - ig \lambda^k \hat T^k \right) \varphi + ig \left( -ig \lambda^j [\hat T^j, A_\mu] \right) \varphi. \\
+    \intertext{If we flip the order of the commutator and simplify, we end up with}
+    &= \left( \hat I - ig \lambda^j \hat T^j \right) \left( \pa_\mu \varphi + ig A_\mu \varphi \right),
+\end{align*}
+which is what we wanted!
+Note that we never said anything about the matrices $\hat T^j$, so this works for any matrices.
+
+So that takes care of the kinetic term for the scalar $\varphi$.
+What about the kinetic term for our four-potential?
+It turns out that, because $A_\mu'$ looks different under non-abelian transformations, we need to rewrite our field-strength tensor as
+\[ F_{\mu \nu} \equiv \pa_\mu A_\nu - \pa_\nu A_\mu + ig [A_\mu, A_\nu]. \]
+Under a gauge transformation, we get
+\[ F_{\mu \nu}' = U F_{\mu \nu} U^\dagger. \]
+
+To construct a gauge invariant $\L$, we take $\Tr \left( F_{\mu \nu} F^{\mu \nu} \right)$.
+In the transformation:
+\begin{align*}
+    \Tr \left( F_{\mu \nu}' (F^{\mu \nu})' \right) &= \Tr \left( U F_{\mu \nu} U^\dagger U F^{\mu \nu} U^\dagger \right) \\
+    &= \Tr \left( U F_{\mu \nu} F^{\mu \nu} U^\dagger \right). \\
+    \intertext{By the cyclic property of the trace,}
+    &= \Tr \left( U^\dagger U F_{\mu \nu} F^{\mu \nu} \right) = \Tr \left( F_{\mu \nu} F^{\mu \nu} \right).
+\end{align*}
+At some point we transitioned to $A_\mu$ to being $3 \times 3$ matrices, whereas before they were just scalars.
+That's why we care about the trace when we didn't before.
+
+It will be useful to expand the gauge field matrix $A_\mu(\mbf{r}, t)$ in terms of the generators
+\[ A_\mu(\mbf{r}, t) \equiv A_\mu^a(\mbf{r}, t) \hat T^a, \quad a = 1,2,3. \]
+Note that the object $A_\mu^a(\mbf{r}, t)$ is \textit{not} a matrix.
+The covariant derivative then becomes
+\[ D_\mu \varphi = \pa_\mu \varphi + ig A_\mu^a \hat T^a \phi, \]
+and the field-strength tensor is
+\begin{align*}
+   F_{\mu \nu} &= \pa_\mu A_\nu^{\; a} \hat T^a - \pa_\nu A_\mu^{\; a} + ig A^a_{\;\mu} A^b_{\;\nu} [\hat T^a, \hat T^b] \\
+   &= \left( \pa_\mu A_\nu^{\; c} \pa_\nu A_\mu^{\; c} - g \epsilon^{abc} A_\mu^{\; a} A_\nu^{\; b} \right) \hat T^c \\
+   &\equiv F_{\mu \nu}^{\; c} \hat T^c.
+\end{align*}
+The trace above is them
+\[ \Tr \left( F_{\mu \nu} F^{\mu \nu} \right) = F_{\mu \nu}^{\; a} F^{\mu \nu \, a} \Tr \left( \hat T^a \hat T^a \right) = 2 F_{\mu \nu}^{\; a} F^{\mu \nu \, a}, \]
+giving the Lagrangian
+\[ \L = -\frac{1}{4} F_{\mu \nu}^{\; a} F^{\mu \nu \, a} + \left( D_\mu \varphi^j \right) \left( D^\mu \varphi^j \right)^dagger. \]
+Some observations here:
+\begin{itemize}[topsep=0pt]
+    \item The gauge kinetic term has terms that go like $A^4$, making this an irreducibly nonlinear theory.
+    We have self-interactions even in the absence of $\varphi$.
+
+    \item The coupling $g$ shows up in the gauge kinetic term, describing the strength of the $A^3$ and $A^4$ terms.
+    This is independent of what's going on with $\varphi$.
+    (There is then a single, universal coupling strength!)
+
+    \item A note about generalizing: we have three gauge fields for $\operatorname{SO}(3)$ theories, but for different types of symmetries we'd need a different number.    % quick note: \phi is actually no longer a scalar field, but rather a column 3-vector of scalars. 
+\end{itemize}
+
+\bigskip
+
+We might notice that the three-dimensional ``rotation'' transformation has a particular geometry encoded in the commutator
+\[ \left[ \hat T^a, \hat T^b \right] = i \epsilon^{abc} \hat T^c. \]
+This is an example of the general concept of a \textit{Lie algebra}, which (to give a physics definition) is a vector space of generators of infinitesimal transformations with a commutator, which specifies the geometric structure of these transformation.
+
+The Lie algebra we've been working with is called $\mathfrak{so}(3)$, encoding the geometry of 3D rotations.   % TODO: prof shuve writes this in lowercase...
+The same algebra is alternatively known as $\mathfrak{so}(2)$, which are the transformations given by $2 \times 2$ matrices with determinant 1.
+(Note that this only applies to transformations of complex objects.)
+
+In general, a Lie algebra has a set of $n$ generators satisfying
+\[ \left[ \hat T^a, \hat T^b \right] = if^{abc} \hat T^c, \]
+where the $f^{abc}$ are structure constants that are totally antisymmetric.
+(In $\mathfrak{so}(3)$, this is the Levi-Civita symbol $\epsilon^{abc}$.)
+
+A representation of a Lie algebra is a set of matrices that obey the commutators associated with the Lie algebra.
+This representation is not unique.
+The dimension $d$ of the representation is the size of the $d \times d$ matrices.
+
+\section{Lecture 25 (NAHM)}
+
+Vector (adjoint) representations.
+See lecture notes.
+
+Non-abelian Higgs mechanism.
+Just like we previously used abelian gauge freedom to set $\Phi = \Phi_0$ to be real and positive, we use our non-abelian gauge freedom to fix $\varphi^3 = \varphi_0$ with the other two component fields zero.
+
+((see pic of board))
+
+Fields eating gauge freedom.
+
+We say that our SO(3) theory has been broken to U(1) gauge theory (i.e., electromagnetism).
+This is called the Georgi-Glashow model.
+(Note that this is NOT the theory of nature!
+It also has monopoles, which the SM does not.)
+
+((see pic of board))
+
+% take another board pic
+
+((colab notebook re winding number))
+
+
+
+% re: spacetime symmetries. "lots of people teach you in a way that gets you the right answer, but the wrong idea... and that includes prof. sahakian's notes."
+
+% "if, in your playing around in ad lab, you happen to find a room-temperature superconductor, ~come talk to me~"
+
+\end{document}
